@@ -1,0 +1,52 @@
+name: New term
+description: Propose a term that the Adaptation Taxonomy does not have yet
+title: "[Term] "
+labels: ["term-request", "new term"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before proposing, search the taxonomy (https://cgiar-climate-action-program.github.io/adaptation-taxonomy/browse.html): if the term exists under another word, propose a **synonym** instead.
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: The preferred label, sentence case, one concept.
+      placeholder: e.g. Heat stress tolerance
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Definition
+      description: One or two sentences, opening with the broader concept (genus-differentia).
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Definition source
+      description: The authority the definition draws on (IPCC, AGROVOC, FAO, WMO, UNFCCC, or a cited publication).
+    validations:
+      required: true
+  - type: input
+    id: facet_parent
+    attributes:
+      label: Facet and broader term
+      placeholder: e.g. Strategy, under water management
+  - type: input
+    id: synonyms
+    attributes:
+      label: Synonyms
+      description: Other words people use for the same concept, separated by semicolons.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence of use
+      description: Where does this term appear? Quote or link one or two examples (project documents, evaluations, studies).
+  - type: input
+    id: orcid
+    attributes:
+      label: Your ORCID (optional)
+      description: So that the contribution can be credited in the release notes.
+      placeholder: 0000-0000-0000-0000

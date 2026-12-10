@@ -1,0 +1,17 @@
+<p class="def">The whole vocabulary in three formats. The files below are always the latest version.</p>
+<table><tr><th>File</th><th>Format</th><th>What it holds</th><th class="num">Size</th></tr><<download_rows>></table>
+
+<h2>Addresses</h2>
+<p>Each term has a web address made of a base address and its identifier, for example <code><<BASE_IRI>>terms/<<concepts$id[1]>></code>. The address opens the term's page, which also carries the term's data in JSON-LD for programs. Identifiers and addresses are provisional while the vocabulary is a working draft.</p>
+
+<h2>Use it in code</h2>
+<table><tr><th>Language</th><th>Example</th></tr>
+<tr><td>R</td><td><code>readr::read_csv("<<BASE_IRI>>dist/adaptation-taxonomy.csv")</code></td></tr>
+<tr><td>Python</td><td><code>pandas.read_csv("<<BASE_IRI>>dist/adaptation-taxonomy.csv")</code></td></tr>
+<tr><td>Command line</td><td><code>curl -O <<BASE_IRI>>dist/adaptation-taxonomy.ttl</code></td></tr></table>
+
+<h2>Columns of the CSV</h2>
+<table><tr><th>Column</th><th>Meaning</th></tr><<csv_rows>></table>
+
+<h2>Licence</h2>
+<p>To be decided.</p>

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse and search the taxonomy
+    url: https://cgiar-climate-action-program.github.io/adaptation-taxonomy/browse.html
+    about: Check whether a term or synonym already exists before proposing it.

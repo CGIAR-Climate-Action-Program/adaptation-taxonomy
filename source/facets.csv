@@ -1,0 +1,13 @@
+facet,prefix,implementation_sheet,definition
+Project information,PRJ,general,What describes a project or a document: document type and evidence depth.
+Scale,SCA,scale,The scale at which a project works.
+Sector,SEC,sector,"The agri-food sector and its farming systems, with the keywords that name them."
+Rationale,RAT,rationale_why,Why adaptation takes place: climate rationale (generic and specific) and non-climate rationale (stressors and perceived benefits).
+Strategy,STR,strategy_how,"How adaptation is done: intervention, intervention type, action, sub-action and sub-sub-action."
+Actor type,ACT,actor_type,Who implements or supports adaptation.
+Target beneficiary,BEN,target_beneficiary,Who the adaptation is meant to benefit.
+Results,RES,results,"What changes: results grouped as equity, infrastructure, ecosystem, systemic, finance, technology, social and economic."
+Evidence,EVD,evidence,"How a result is known: qualitative, quantitative and mixed evidence."
+Determinants,DET,determinants,Barriers that influence whether adaptation happens.
+Funding mechanism,FUN,funding_mechanism,How the adaptation is financed.
+Other lists,OTH,(none),Lists of the other two pieces that have no sheet in the implementation workbook.
