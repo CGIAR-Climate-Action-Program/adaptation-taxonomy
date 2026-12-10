@@ -225,7 +225,7 @@ for (facet, key), rs in groups.items():
         if r["label"].lower() != pos["label"].lower():
             syns.setdefault(r["label"].lower(), r["label"])
     m["synonyms"] = "; ".join(syns.values())
-    m["origin"] = "; ".join(sorted({r["piece"] for r in real}, key=lambda p: PIECE_ORDER[p]))
+    m["origin"] = "; ".join(sorted({r["piece"] for r in rs}, key=lambda p: PIECE_ORDER[p]))      # a group name counts for the piece that uses it
     m["status"] = "validated" if any(r["status"] == "validated" for r in rs) else ""
     m["attributes"] = "; ".join(collections.OrderedDict((a, 1) for r in rs for a in r["attributes"].split("; ") if a))
     m["conflict"] = ""

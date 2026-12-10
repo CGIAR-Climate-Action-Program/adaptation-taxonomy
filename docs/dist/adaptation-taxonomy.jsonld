@@ -627,7 +627,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_SEC_0008", "at:AI_SEC_0009", "at:AI_SEC_0010", "at:AI_SEC_0011", "at:AI_SEC_0012", "at:AI_SEC_0013", "at:AI_SEC_0014", "at:AI_SEC_0015"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["implementation", "grey-literature template"]
     },
     {
       "id": "at:AI_SEC_0008",
@@ -733,7 +733,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_SEC_0017"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["implementation", "grey-literature template"],
       "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_270"
     },
     {
@@ -758,7 +758,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_SEC_0019", "at:AI_SEC_0020", "at:AI_SEC_0021", "at:AI_SEC_0022", "at:AI_SEC_0023", "at:AI_SEC_0024", "at:AI_SEC_0025", "at:AI_SEC_0026", "at:AI_SEC_0027", "at:AI_SEC_0028", "at:AI_SEC_0029", "at:AI_SEC_0030", "at:AI_SEC_0031"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["implementation", "grey-literature template"]
     },
     {
       "id": "at:AI_SEC_0019",
@@ -916,7 +916,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_SEC_0033", "at:AI_SEC_0034", "at:AI_SEC_0035", "at:AI_SEC_0036"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["implementation", "grey-literature template"]
     },
     {
       "id": "at:AI_SEC_0033",
@@ -996,7 +996,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_SEC_0040", "at:AI_SEC_0041"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["implementation", "grey-literature template"]
     },
     {
       "id": "at:AI_SEC_0040",
@@ -14163,7 +14163,7 @@
       "broader": "at:AI_RES_0212",
       "narrower": ["at:AI_RES_0214", "at:AI_RES_0215", "at:AI_RES_0216", "at:AI_RES_0217", "at:AI_RES_0218", "at:AI_RES_0219", "at:AI_RES_0220", "at:AI_RES_0221"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["effectiveness", "grey-literature template"],
       "attribute": ["example_units=any (record as stated)"]
     },
     {
