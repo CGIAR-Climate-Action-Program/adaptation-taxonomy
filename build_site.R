@@ -154,6 +154,8 @@ mrow <- function(k, v) glue("<tr><th>{k}</th><td>{v}</td></tr>")
 change_url <- function(id, term) paste0(REPO, "/issues/new?template=change-term.yml&title=", URLencode(paste0("[Change] ", id, " ", term), reserved = TRUE), "&term_id=", id)
 facet_slug <- function(f) coalesce(facets$slug[match(f, facets$facet)], "")
 
+# the stylesheet and the script are linked with a stamp that changes when they change, so a browser never shows an old look
+ASSET_V <- str_sub(paste0(tools::md5sum("docs/style.css"), tools::md5sum("docs/site.js")), 1, 8)
 PAGE <- read_file("templates/page.html")
 NAV  <- c(browse = "Browse", downloads = "Downloads", releases = "Releases", contribute = "Contribute", about = "About")
 nav_html  <- function(pageid, depth) paste0('<a href="', depth, names(NAV), '.html"', if_else(names(NAV) == pageid, ' class="on"', ""), ">", NAV, "</a>", collapse = "")
