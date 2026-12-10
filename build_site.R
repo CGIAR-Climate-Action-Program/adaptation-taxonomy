@@ -213,9 +213,9 @@ acts <- tribble(~href, ~title, ~text,
   "contribute.html", "Propose a term", "Add, change or retire a term",
   "releases.html",   "Release notes",  "What changed in each version",
   "about.html",      "About",          "What this draft holds and what is still to do") |>
-  mutate(c = c("#074050", "#105965", "#217a79", "#6cc08b", "#97e196"),        # the colour each part takes when pointed at: the Emrld scale, dark to light
-         t = c("#ffffff", "#ffffff", "#ffffff", "#074050", "#074050"),        # its title on that colour
-         d = c("#c5dee0", "#c5dee0", "#d6ebe8", "#0d3b45", "#0d3b45"))        # its description on that colour
+  mutate(c = c("#254262", "#1c7088", "#149DA5", "#51E4BA", "#8CF1A3"),        # the colour each part takes when pointed at: the four colours of the site, dark to light, with one step between the first two
+         t = c("#ffffff", "#ffffff", "#0f2438", "#14283d", "#14283d"),        # its title on that colour
+         d = c("#cbdbe9", "#d5e9ee", "#0f2438", "#1c3a50", "#1c3a50"))        # its description on that colour
 home_acts <- paste0('<a href="', acts$href, '"', if_else(seq_len(nrow(acts)) == 1, ' class="on"', ""), ' style="--c:', acts$c, ";--t:", acts$t, ";--d:", acts$d,
                     '"><span class="t">', acts$title, '</span><span class="d">', acts$text, "</span></a>", collapse = "")
 examples <- paste0(glue('<a href="terms/{ids}.html">{h(concepts$term[match(ids, concepts$id)])}</a>',
