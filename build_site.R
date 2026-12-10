@@ -137,22 +137,23 @@ concepts |>
 cat("Wrote dist/adaptation-taxonomy.ttl, .jsonld and .csv\n")
 
 # 5. Site ---------------------------------------------------------------------------------------
-# Same functions as the CGIAR Climate Taxonomy site (search on every page, browse tree, one page per term, downloads,
-# releases, proposal forms) with its own look, so that the two sites are not taken for one another.
+# Same functions and the same calm layout as the CGIAR Climate Taxonomy site (a band under the header, one search box,
+# few things on a page, facets closed until opened), with its own identity so that the two sites are not taken for one
+# another: a light band where the other is dark, green where the other is navy, rounded rectangles where the other has
+# circles, and a pathway of five points where the other has the warming stripes.
 # docs/style.css and docs/site.js are written by hand.
 h <- function(x) x |> str_replace_all("&", "&amp;") |> str_replace_all("<", "&lt;") |> str_replace_all(">", "&gt;")
 by_label <- function(ids) ids[order(str_to_lower(concepts$term[match(ids, concepts$id)]))]
 link <- function(ids) glue('<a href="{ids}.html">{h(concepts$term[match(ids, concepts$id)])}</a>')
-blk  <- function(title, html, class = "") glue('<section class="blk{class}"><h2>{title}</h2>{html}</section>')
+links <- function(ids) if (length(ids)) paste(link(ids), collapse = ", ") else "none"
+mrow <- function(k, v) glue("<tr><th>{k}</th><td>{v}</td></tr>")
 change_url <- function(id, term) paste0(REPO, "/issues/new?template=change-term.yml&title=", URLencode(paste0("[Change] ", id, " ", term), reserved = TRUE), "&term_id=", id)
-facets$no <- sprintf("%02d", seq_len(nrow(facets)))
 facet_slug <- function(f) coalesce(facets$slug[match(f, facets$facet)], "")
-TBF <- '<p><span class="tbf">To be filled</span></p>'
 
 PAGE <- read_file("templates/page.html")
 NAV  <- c(browse = "Browse", downloads = "Downloads", releases = "Releases", contribute = "Contribute", about = "About")
 nav_html  <- function(pageid, depth) paste0('<a href="', depth, names(NAV), '.html"', if_else(names(NAV) == pageid, ' class="on"', ""), ">", NAV, "</a>", collapse = "")
-band_html <- function(title, sub = "", crumbs = "") glue('<div class="title"><div class="in">{crumbs}<h1>{title}</h1>{if (nzchar(sub)) paste0("<p>", sub, "</p>") else ""}</div></div>')
+band_html <- function(title, sub = "", crumbs = "") glue('<section class="band"><div class="wrap">{crumbs}<h1>{title}</h1>{if (nzchar(sub)) paste0("<p>", sub, "</p>") else ""}</div></section>')
 page <- function(title, body, depth = "", pageid = "", band = band_html(h(title))) glue(PAGE, .open = "<<", .close = ">>")
 template <- function(file) glue(read_file(file.path("templates", file)), .open = "<<", .close = ">>", .envir = globalenv())
 
@@ -162,52 +163,54 @@ write_json(list(version = VERSION,
                 concepts = pmap(list(concepts$id, concepts$term, concepts$synonyms, concepts$facet), \(id, t, s, f) compact(list(id = id, t = t, s = if (length(s)) I(s), f = f))),
                 retired = list()), "docs/data/terms.json", auto_unbox = TRUE, null = "null")
 
-# 5b. One page per term: the text on the left, a box with the identifier and the status on the right
+# 5b. One page per term: the definition first, then the buttons, then a table of the term's details
 term_band <- function(id, title, facet) {
   anc <- character(); p <- concepts$parent_id[concepts$id == id]
   while (length(p) && !is.na(p)) { anc <- c(p, anc); p <- concepts$parent_id[concepts$id == p] }
   crumbs <- paste(c(glue('<a href="../browse.html#facet-{facet_slug(facet)}">{h(facet)}</a>'),
-                    if (length(anc)) glue('<a href="{anc}.html">{h(concepts$term[match(anc, concepts$id)])}</a>')), collapse = " / ")
+                    if (length(anc)) glue('<a href="{anc}.html">{h(concepts$term[match(anc, concepts$id)])}</a>')), collapse = " › ")
   band_html(h(title), crumbs = glue('<div class="crumbs">{crumbs}</div>'))
 }
 unlink("docs/terms", recursive = TRUE); dir.create("docs/terms", showWarnings = FALSE, recursive = TRUE)
 pwalk(concepts, function(id, term, synonyms, facet, level, parent_id, definition, source, review, origin, placed, attributes, note, also, cgiar_id, cgiar_term, cgiar_match) {
   kids <- by_label(children$kids[match(id, children$parent_id)][[1]])
-  main <- c(
-    blk("Definition", if (nzchar(definition)) glue('<p class="deftext">{h(definition)}</p><p class="src">Source: {if (nzchar(source)) h(source) else "not recorded"}</p>') else TBF),
-    blk("Synonyms", glue("<p>{if (length(synonyms)) h(paste(synonyms, collapse = ', ')) else 'None recorded.'}</p>")),
-    blk("Broader term", glue("<p>{if (is.na(parent_id)) 'None: this is a top term of the facet.' else link(parent_id)}</p>")),
-    if (length(kids)) blk(glue("Narrower terms ({length(kids)})"), paste0('<ul class="cols">', paste0("<li>", link(kids), "</li>", collapse = ""), "</ul>")),
-    if (length(attributes)) blk("Details from the source sheet", paste0("<p>", paste(h(str_replace(attributes, "=", ": ")), collapse = "<br>"), "</p>")),
-    if (nzchar(also)) blk("Same label in another facet", glue("<p>{h(also)}</p>")),
-    if (nzchar(note)) blk("To solve", glue("<p>{h(str_to_sentence(note))}.</p>"), " warn"),
-    if (nzchar(cgiar_id)) blk("CGIAR Climate Taxonomy", glue('<p><a href="{cgiar_iri(cgiar_id)}">{h(cgiar_term)}</a> <code>{cgiar_id}</code></p><p class="src">Link found by comparing labels ({h(cgiar_match)}), not checked.</p>'))
+  defcard <- if (nzchar(definition)) glue('<div class="defcard"><p class="deftext">{h(definition)}</p><p class="src">Source: {if (nzchar(source)) h(source) else "not recorded"}</p></div>') else
+    '<div class="defcard empty"><p>Definition to be filled.</p></div>'
+  rows <- c(
+    mrow("ID", glue("<code>{id}</code>")),
+    mrow("Address", glue('<a href="{term_iri(id)}">{term_iri(id)}</a><button class="copy" data-copy="{term_iri(id)}">Copy</button>')),
+    mrow("Synonyms", if (length(synonyms)) h(paste(synonyms, collapse = ", ")) else "none"),
+    mrow("Facet", glue('<a href="../browse.html#facet-{facet_slug(facet)}">{h(facet)}</a>')),
+    mrow("Broader", if (is.na(parent_id)) "Top term of the facet" else link(parent_id)),
+    mrow("Narrower", links(kids)),
+    mrow("Review status", glue('<span class="status{if (review == names(REVIEW)[1]) " ext" else ""}">{review}</span> <span class="src">{h(REVIEW[[review]])}</span>')),
+    mrow("Comes from", h(str_replace_all(origin, "; ", ", "))),
+    if (placed == "no") mrow("Place", "Not placed yet in the structure of the implementation workbook."),
+    if (length(attributes)) mrow("Details", paste(h(str_replace(attributes, "=", ": ")), collapse = "<br>")),
+    if (nzchar(also)) mrow("Same label also in", h(also)),
+    if (nzchar(note)) mrow("To solve", glue('<span class="status">{h(note)}</span>')),
+    if (nzchar(cgiar_id)) mrow("CGIAR Climate Taxonomy", glue('<a href="{cgiar_iri(cgiar_id)}">{h(cgiar_term)}</a> <code>{cgiar_id}</code> <span class="src">Link found by comparing labels ({h(cgiar_match)}), not checked.</span>'))
   )
-  side <- glue('<dl><dt>Identifier</dt><dd><code>{id}</code></dd>
-<dt>Facet</dt><dd><a href="../browse.html#facet-{facet_slug(facet)}">{h(facet)}</a></dd>
-<dt>Review status</dt><dd><span class="status{if (review == names(REVIEW)[1]) " ext" else ""}">{review}</span></dd>
-<dt>Comes from</dt><dd>{h(str_replace_all(origin, "; ", ", "))}</dd>
-{if (placed == "no") "<dt>Place</dt><dd>Not placed yet in the structure of the implementation workbook.</dd>" else ""}
-<dt>Address</dt><dd class="addr">{term_iri(id)}<button class="copy" data-copy="{term_iri(id)}">Copy</button></dd></dl>
-<a class="btn solid" href="../browse.html#{id}">Show in the tree</a><a class="btn" href="{change_url(id, term)}">Propose a change</a><a class="btn" href="../downloads.html">Download the vocabulary</a>')
-  body <- glue('<div class="term"><div class="tmain">{paste(main, collapse = "\n")}</div><aside class="tside">{side}</aside></div>
+  body <- glue('{defcard}
+<div class="actions"><a class="btn primary" href="../browse.html#{id}">Show in the tree</a><a class="btn" href="{change_url(id, term)}">Propose a change</a><a class="btn" href="../downloads.html">Download the vocabulary</a></div>
+<table class="meta">{paste(rows, collapse = "\n")}</table>
 <script type="application/ld+json">{toJSON(list("@context" = context, "@graph" = list(concept_json(id, term, synonyms, facet, parent_id, definition, source, review, origin, attributes, note, cgiar_id, cgiar_match))), auto_unbox = TRUE, null = "null")}</script>')
   write_file(page(term, body, "../", "browse", term_band(id, term, facet)), glue("docs/terms/{id}.html"))
 })
 
 # 5c. Values the main pages show
-n_facet <- map_int(facets$facet, \(f) sum(concepts$facet == f))
-home_tiles <- paste0('<a class="tile" href="browse.html#facet-', facets$slug, '"><span class="no">', facets$no, '</span><span class="tn">', h(facets$facet),
-                     '</span><span class="td">', h(facets$facet_def), '</span><span class="tc">', n_facet, " terms</span></a>", collapse = "")
-ways <- tribble(~href, ~title, ~text,
-  "browse.html",     "Browse the terms",  "Every facet and its terms, as a tree.",
-  "downloads.html",  "Download",          "The whole vocabulary as SKOS (Turtle, JSON-LD) and as a spreadsheet.",
-  "contribute.html", "Propose a term",    "Add, change or retire a term, or report an error.",
-  "releases.html",   "Release notes",     "What changed in each version.",
-  "about.html",      "About this draft",  "What it holds, where it comes from and what is still to do.")
-home_ways <- paste0('<li><a href="', ways$href, '">', ways$title, "</a><span>", ways$text, "</span></li>", collapse = "")
+# the home page: the pathway of the taxonomy as five points on a line, each opening its facet, then a line of links
+pathway <- tribble(~q, ~name, ~facet,
+  "Why",          "Rationale", "Rationale",
+  "How",          "Strategy",  "Strategy",
+  "Who",          "Actors",    "Actor type",
+  "What changes", "Results",   "Results",
+  "How we know",  "Evidence",  "Evidence")
+home_path <- paste0('<a href="browse.html#facet-', facet_slug(pathway$facet), '"><span class="q">', pathway$q, '</span><span class="node"></span><span class="pn">', pathway$name, "</span></a>", collapse = "")
+home_links <- paste0('<a href="', c("browse.html", "downloads.html", "contribute.html", "releases.html", "about.html"), '">',
+                     c(glue("All {nrow(facets)} facets"), "Download", "Propose a term", "Release notes", "About this draft"), "</a>", collapse = "")
 examples <- paste0(glue('<a href="terms/{ids}.html">{h(concepts$term[match(ids, concepts$id)])}</a>',
-                        ids = concepts$id[match(c("drought", "agroforestry", "early warning systems", "smallholder farmer", "food security"), str_to_lower(concepts$term))] |> discard(is.na)), collapse = ", ")
+                        ids = concepts$id[match(c("drought", "agroforestry", "early warning systems", "smallholder farmer", "food security"), str_to_lower(concepts$term))] |> discard(is.na)), collapse = " · ")
 review_defs <- paste0('<tr><td><span class="status', if_else(names(REVIEW) == names(REVIEW)[1], " ext", ""), '">', names(REVIEW), "</span></td><td>", h(REVIEW), '</td><td class="num">', map_int(names(REVIEW), \(r) sum(concepts$review == r)), "</td></tr>", collapse = "")
 state <- concepts |> summarise(n = n(), wait = sum(placed == "no"), def = sum(nzchar(definition)), tbf = sum(!nzchar(definition)), .by = facet)
 state <- state[match(facets$facet, state$facet), ]
@@ -224,9 +227,8 @@ tree <- function(ids) {
   })
   paste0("<ul>", paste(items, collapse = ""), "</ul>")
 }
-browse_index <- paste0('<a href="#facet-', facets$slug, '"><span class="no">', facets$no, "</span>", h(facets$facet), '<span class="ct">', n_facet, "</span></a>", collapse = "")
-browse_tree <- paste(pmap_chr(list(facets$facet, facets$slug, facets$facet_def, facets$no), \(f, s, d, no) {
-  glue('<details class="facet" id="facet-{s}"><summary><span class="no">{no}</span><span class="fname">{h(f)}</span><span class="fdef">{h(d)}</span></summary><div class="tree">{tree(concepts$id[concepts$facet == f & is.na(concepts$parent_id)])}</div></details>')
+browse_tree <- paste(pmap_chr(list(facets$facet, facets$slug, facets$facet_def), \(f, s, d) {
+  glue('<details class="facet" id="facet-{s}"><summary><span class="fname">{h(f)}</span><span class="fdef">{h(d)}</span></summary><div class="tree">{tree(concepts$id[concepts$facet == f & is.na(concepts$parent_id)])}</div></details>')
 }), collapse = "")
 
 downloads <- tribble(~file, ~format, ~what,
@@ -252,11 +254,12 @@ forms <- tribble(~file, ~name, ~what,
   "change-term.yml",  "Change a term",   "A definition, a label or a position to correct.",
   "retire-term.yml",  "Retire a term",   "A term that should leave, or merge into another.",
   "report-error.yml", "Report an error", "A mistake in the data, a page or a download.")
-form_rows <- paste0('<li><a href="', REPO, "/issues/new?template=", forms$file, '">', forms$name, "</a><span>", forms$what, "</span></li>", collapse = "")
-release_rows <- glue('<section class="release"><h2>{VERSION}</h2><p class="src">{PUBLISHED}</p><p>First version in one table: the implementation keywords workbook, the effectiveness taxonomy and the lists of the grey-literature template, merged on the structure of the implementation workbook. {nrow(concepts)} terms, {sum(!nzchar(concepts$definition))} without a definition.</p></section>')
+form_cards <- paste0('<a class="card" href="', REPO, "/issues/new?template=", forms$file, '"><strong>', forms$name, "</strong><span>", forms$what, "</span></a>", collapse = "")
+release_rows <- glue('<section class="release"><h2>{VERSION}</h2><p class="src">Published {PUBLISHED}</p><p>First version in one table: the implementation keywords workbook, the effectiveness taxonomy and the lists of the grey-literature template, merged on the structure of the implementation workbook. {nrow(concepts)} terms, {sum(!nzchar(concepts$definition))} without a definition.</p></section>')
 
 # 5d. Write the main pages
-write_file(page("Home", template("index.html"), "", "home", ""), "docs/index.html")
+hero <- glue('<section class="hero"><div class="wrap"><h1>{h(TITLE)}</h1><p>A controlled vocabulary for describing adaptation in agriculture, from the rationale through the strategy to the results.</p></div></section>')
+write_file(page("Home", template("index.html"), "", "home", hero), "docs/index.html")
 write_file(page("Browse", template("browse.html"), "", "browse", band_html("Browse the taxonomy")), "docs/browse.html")
 write_file(page("Downloads", template("downloads.html"), "", "downloads", band_html("Downloads")), "docs/downloads.html")
 write_file(page("Releases", template("releases.html"), "", "releases", band_html("Releases")), "docs/releases.html")
