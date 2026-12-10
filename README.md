@@ -27,13 +27,6 @@ No definition was written for this version: every definition comes from one of t
 and a term without one is marked "To be filled". The points the merge could not settle are listed
 in `source/first_build/conflicts_to_solve.csv` and shown on the term pages.
 
-## Link with the CGIAR Climate Taxonomy
-
-The [CGIAR Climate Taxonomy](https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/)
-is a separate vocabulary with its own identifiers. Nothing in this vocabulary is taken from it. A
-term that has the same label as a term published there carries a link to it; the links were found
-by comparing labels and have not been checked one by one.
-
 ## Repository layout
 
 | Folder or file | What it holds |

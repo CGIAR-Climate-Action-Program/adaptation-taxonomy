@@ -42,14 +42,6 @@
       "@id": "skos:member",
       "@type": "@id"
     },
-    "closeMatch": {
-      "@id": "skos:closeMatch",
-      "@type": "@id"
-    },
-    "exactMatch": {
-      "@id": "skos:exactMatch",
-      "@type": "@id"
-    },
     "reviewStatus": {
       "@id": "ai:reviewStatus",
       "@language": null
@@ -309,7 +301,7 @@
       "source": "proposed",
       "broader": "at:AI_PRJ_0006",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_PRJ_0016",
@@ -443,7 +435,7 @@
       "broader": "at:AI_PRJ_0027",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_PRJ_0029",
@@ -456,7 +448,7 @@
       "broader": "at:AI_PRJ_0027",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_PRJ_0030",
@@ -469,7 +461,7 @@
       "broader": "at:AI_PRJ_0027",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_SCA_0001",
@@ -482,7 +474,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_SCA_0002",
@@ -494,7 +486,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_SCA_0003",
@@ -506,7 +498,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_SCA_0004",
@@ -518,7 +510,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_SCA_0005",
@@ -530,7 +522,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_SCA_0006",
@@ -543,7 +535,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_SEC_0001",
@@ -557,7 +549,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_SEC_0002", "at:AI_SEC_0003", "at:AI_SEC_0004", "at:AI_SEC_0005", "at:AI_SEC_0006"],
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"],
+      "origin": ["implementation"],
       "attribute": ["keyword_type=generic"]
     },
     {
@@ -627,7 +619,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_SEC_0008", "at:AI_SEC_0009", "at:AI_SEC_0010", "at:AI_SEC_0011", "at:AI_SEC_0012", "at:AI_SEC_0013", "at:AI_SEC_0014", "at:AI_SEC_0015"],
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_SEC_0008",
@@ -733,8 +725,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_SEC_0017"],
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_270"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_SEC_0017",
@@ -758,7 +749,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_SEC_0019", "at:AI_SEC_0020", "at:AI_SEC_0021", "at:AI_SEC_0022", "at:AI_SEC_0023", "at:AI_SEC_0024", "at:AI_SEC_0025", "at:AI_SEC_0026", "at:AI_SEC_0027", "at:AI_SEC_0028", "at:AI_SEC_0029", "at:AI_SEC_0030", "at:AI_SEC_0031"],
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_SEC_0019",
@@ -916,7 +907,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_SEC_0033", "at:AI_SEC_0034", "at:AI_SEC_0035", "at:AI_SEC_0036"],
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_SEC_0033",
@@ -996,7 +987,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_SEC_0040", "at:AI_SEC_0041"],
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_SEC_0040",
@@ -1051,8 +1042,7 @@
       "prefLabel": "climate",
       "broader": "at:AI_RAT_0002",
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CDI_10"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0004",
@@ -1112,8 +1102,7 @@
       "prefLabel": "climate hazard",
       "broader": "at:AI_RAT_0002",
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_100"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0010",
@@ -1123,8 +1112,7 @@
       "prefLabel": "climate risk",
       "broader": "at:AI_RAT_0002",
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_01"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0011",
@@ -1144,8 +1132,7 @@
       "prefLabel": "climate shock",
       "broader": "at:AI_RAT_0002",
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_09"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0013",
@@ -1187,8 +1174,7 @@
       "broader": "at:AI_RAT_0015",
       "narrower": ["at:AI_RAT_0123", "at:AI_RAT_0124", "at:AI_RAT_0125", "at:AI_RAT_0126", "at:AI_RAT_0127"],
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_102"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0017",
@@ -1200,8 +1186,7 @@
       "broader": "at:AI_RAT_0015",
       "narrower": ["at:AI_RAT_0117", "at:AI_RAT_0118", "at:AI_RAT_0119"],
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_122"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0018",
@@ -1211,8 +1196,7 @@
       "prefLabel": "flooding",
       "broader": "at:AI_RAT_0015",
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_122"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0019",
@@ -1264,8 +1248,7 @@
       "broader": "at:AI_RAT_0015",
       "narrower": ["at:AI_RAT_0120", "at:AI_RAT_0121", "at:AI_RAT_0122"],
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_127"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0024",
@@ -1277,8 +1260,7 @@
       "broader": "at:AI_RAT_0015",
       "narrower": ["at:AI_RAT_0143", "at:AI_RAT_0144", "at:AI_RAT_0145", "at:AI_RAT_0146"],
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_113"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0025",
@@ -1412,8 +1394,7 @@
       "prefLabel": "salinity intrusion",
       "broader": "at:AI_RAT_0029",
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_129"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0038",
@@ -2122,8 +2103,7 @@
       "prefLabel": "windstorm",
       "broader": "at:AI_RAT_0015",
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_113"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0102",
@@ -2153,8 +2133,7 @@
       "prefLabel": "wildfire",
       "broader": "at:AI_RAT_0015",
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_111"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0105",
@@ -2184,8 +2163,7 @@
       "prefLabel": "ocean acidification",
       "broader": "at:AI_RAT_0015",
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_134"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0108",
@@ -2315,8 +2293,7 @@
       "broader": "at:AI_STR_0006",
       "reviewStatus": "draft",
       "origin": ["implementation"],
-      "attribute": ["location=off farm"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_244"
+      "attribute": ["location=off farm"]
     },
     {
       "id": "at:AI_STR_0008",
@@ -2403,8 +2380,7 @@
       "broader": "at:AI_STR_0006",
       "reviewStatus": "draft",
       "origin": ["implementation"],
-      "attribute": ["location=off farm"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_245"
+      "attribute": ["location=off farm"]
     },
     {
       "id": "at:AI_STR_0015",
@@ -3229,8 +3205,7 @@
       "broader": "at:AI_STR_0074",
       "reviewStatus": "draft",
       "origin": ["implementation"],
-      "attribute": ["location=off farm"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OUT_093"
+      "attribute": ["location=off farm"]
     },
     {
       "id": "at:AI_STR_0079",
@@ -3256,8 +3231,7 @@
       "broader": "at:AI_STR_0074",
       "reviewStatus": "draft",
       "origin": ["implementation"],
-      "attribute": ["location=off farm"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OUT_043"
+      "attribute": ["location=off farm"]
     },
     {
       "id": "at:AI_STR_0081",
@@ -3865,8 +3839,7 @@
       "broader": "at:AI_STR_0127",
       "reviewStatus": "draft",
       "origin": ["implementation"],
-      "attribute": ["location=off farm"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_170"
+      "attribute": ["location=off farm"]
     },
     {
       "id": "at:AI_STR_0129",
@@ -4382,8 +4355,7 @@
       "broader": "at:AI_STR_0167",
       "narrower": ["at:AI_STR_0169", "at:AI_STR_0170", "at:AI_STR_0173", "at:AI_STR_0174", "at:AI_STR_0175", "at:AI_STR_0181", "at:AI_STR_0182", "at:AI_STR_0183", "at:AI_STR_0188", "at:AI_STR_0190", "at:AI_STR_0191", "at:AI_STR_0192", "at:AI_STR_0197", "at:AI_STR_0199"],
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_091"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_STR_0169",
@@ -4407,8 +4379,7 @@
       "broader": "at:AI_STR_0168",
       "narrower": ["at:AI_STR_0171", "at:AI_STR_0172"],
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OUT_089"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_STR_0171",
@@ -4421,8 +4392,7 @@
       "broader": "at:AI_STR_0170",
       "reviewStatus": "draft",
       "origin": ["implementation"],
-      "attribute": ["location=off farm"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OUT_098"
+      "attribute": ["location=off farm"]
     },
     {
       "id": "at:AI_STR_0172",
@@ -4473,8 +4443,7 @@
       "broader": "at:AI_STR_0168",
       "narrower": ["at:AI_STR_0176", "at:AI_STR_0177", "at:AI_STR_0178", "at:AI_STR_0179", "at:AI_STR_0180"],
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OUT_016"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_STR_0176",
@@ -4746,8 +4715,7 @@
       "broader": "at:AI_STR_0168",
       "narrower": ["at:AI_STR_0198"],
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OUT_097"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_STR_0198",
@@ -6213,8 +6181,7 @@
       "broader": "at:AI_STR_0267",
       "narrower": ["at:AI_STR_0312", "at:AI_STR_0313", "at:AI_STR_0314", "at:AI_STR_0315", "at:AI_STR_0316"],
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_248"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_STR_0312",
@@ -6227,8 +6194,7 @@
       "broader": "at:AI_STR_0311",
       "reviewStatus": "draft",
       "origin": ["implementation"],
-      "attribute": ["location=off farm"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_251"
+      "attribute": ["location=off farm"]
     },
     {
       "id": "at:AI_STR_0313",
@@ -7366,8 +7332,7 @@
       "editorialNote": "To solve: listed in more than one place",
       "reviewStatus": "draft",
       "origin": ["implementation"],
-      "attribute": ["location=on farm"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_265"
+      "attribute": ["location=on farm"]
     },
     {
       "id": "at:AI_STR_0403",
@@ -8203,8 +8168,7 @@
       "broader": "at:AI_STR_0460",
       "narrower": ["at:AI_STR_0471", "at:AI_STR_0472", "at:AI_STR_0473", "at:AI_STR_0474", "at:AI_STR_0475", "at:AI_STR_0476", "at:AI_STR_0477", "at:AI_STR_0478", "at:AI_STR_0479", "at:AI_STR_0480", "at:AI_STR_0481"],
       "reviewStatus": "draft",
-      "origin": ["implementation"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_045"
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_STR_0471",
@@ -8408,7 +8372,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0002",
@@ -8420,7 +8384,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0003",
@@ -8432,7 +8396,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0004",
@@ -8444,7 +8408,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0005",
@@ -8457,7 +8421,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0006",
@@ -8469,7 +8433,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0007",
@@ -8481,7 +8445,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0008",
@@ -8494,7 +8458,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0009",
@@ -8507,7 +8471,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0010",
@@ -8520,7 +8484,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0011",
@@ -8533,7 +8497,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0012",
@@ -8545,7 +8509,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0013",
@@ -8558,7 +8522,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0014",
@@ -8570,7 +8534,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0015",
@@ -8583,7 +8547,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0016",
@@ -8595,7 +8559,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0017",
@@ -8607,7 +8571,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0018",
@@ -8619,7 +8583,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0019",
@@ -8631,7 +8595,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0020",
@@ -8644,7 +8608,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_ACT_0021",
@@ -8656,7 +8620,7 @@
       "source": "implementation keywords workbook",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0001",
@@ -8670,7 +8634,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0002",
@@ -8684,7 +8648,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0003",
@@ -8697,7 +8661,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0004",
@@ -8712,7 +8676,7 @@
       "narrower": ["at:AI_BEN_0045", "at:AI_BEN_0046", "at:AI_BEN_0047", "at:AI_BEN_0048", "at:AI_BEN_0049", "at:AI_BEN_0050", "at:AI_BEN_0051"],
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0005",
@@ -8725,7 +8689,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0006",
@@ -8738,7 +8702,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0007",
@@ -8752,7 +8716,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "effectiveness", "grey-literature template"],
+      "origin": ["implementation", "effectiveness"],
       "attribute": ["adaptation_role=adaptor", "effectiveness_role=beneficiary"]
     },
     {
@@ -8766,7 +8730,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0009",
@@ -8779,7 +8743,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0010",
@@ -8793,7 +8757,7 @@
       "narrower": ["at:AI_BEN_0041", "at:AI_BEN_0042", "at:AI_BEN_0043", "at:AI_BEN_0044"],
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0011",
@@ -8806,7 +8770,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0012",
@@ -8819,7 +8783,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0013",
@@ -8832,7 +8796,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0014",
@@ -8845,7 +8809,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0015",
@@ -8859,7 +8823,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0016",
@@ -8885,7 +8849,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0018",
@@ -8898,7 +8862,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0019",
@@ -8912,7 +8876,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0020",
@@ -8925,7 +8889,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0021",
@@ -8939,7 +8903,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0022",
@@ -8965,7 +8929,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0024",
@@ -8978,7 +8942,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "editorialNote": "To solve: definitions differ between pieces",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_BEN_0025",
@@ -9505,8 +9469,7 @@
       "broader": "at:AI_RES_0034",
       "reviewStatus": "draft",
       "origin": ["implementation"],
-      "attribute": ["result_level=process"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_263"
+      "attribute": ["result_level=process"]
     },
     {
       "id": "at:AI_RES_0046",
@@ -10328,7 +10291,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_FUN_0002",
@@ -10341,7 +10304,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_FUN_0003",
@@ -10353,7 +10316,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_FUN_0004",
@@ -10366,7 +10329,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_FUN_0005",
@@ -10379,7 +10342,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["implementation", "grey-literature template"]
+      "origin": ["implementation"]
     },
     {
       "id": "at:AI_RAT_0112",
@@ -10393,8 +10356,7 @@
       "broader": "at:AI_RAT_0020",
       "reviewStatus": "draft",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=PREC_ERRATIC", "mechanism=variability", "temporal_profile=mixed (intra-seasonal/seasonal)"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_116"
+      "attribute": ["domain=climate", "code=PREC_ERRATIC", "mechanism=variability", "temporal_profile=mixed (intra-seasonal/seasonal)"]
     },
     {
       "id": "at:AI_RAT_0113",
@@ -10464,8 +10426,7 @@
       "broader": "at:AI_RAT_0017",
       "reviewStatus": "validated in the effectiveness review",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=FLOOD_FLASH", "mechanism=exposure", "temporal_profile=acute"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_126"
+      "attribute": ["domain=climate", "code=FLOOD_FLASH", "mechanism=exposure", "temporal_profile=acute"]
     },
     {
       "id": "at:AI_RAT_0118",
@@ -10479,8 +10440,7 @@
       "broader": "at:AI_RAT_0017",
       "reviewStatus": "validated in the effectiveness review",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=FLOOD_RIVER", "mechanism=exposure", "temporal_profile=acute/chronic"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_123"
+      "attribute": ["domain=climate", "code=FLOOD_RIVER", "mechanism=exposure", "temporal_profile=acute/chronic"]
     },
     {
       "id": "at:AI_RAT_0119",
@@ -10494,8 +10454,7 @@
       "broader": "at:AI_RAT_0017",
       "reviewStatus": "validated in the effectiveness review",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=FLOOD_COASTAL", "mechanism=exposure", "temporal_profile=acute/chronic"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_125"
+      "attribute": ["domain=climate", "code=FLOOD_COASTAL", "mechanism=exposure", "temporal_profile=acute/chronic"]
     },
     {
       "id": "at:AI_RAT_0120",
@@ -10509,8 +10468,7 @@
       "broader": "at:AI_RAT_0023",
       "reviewStatus": "validated in the effectiveness review",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=SLR_COASTAL_INUND", "mechanism=baseline state", "temporal_profile=chronic"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_125"
+      "attribute": ["domain=climate", "code=SLR_COASTAL_INUND", "mechanism=baseline state", "temporal_profile=chronic"]
     },
     {
       "id": "at:AI_RAT_0121",
@@ -10524,8 +10482,7 @@
       "broader": "at:AI_RAT_0023",
       "reviewStatus": "validated in the effectiveness review",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=SLR_SALT_INTRUSION", "mechanism=exposure", "temporal_profile=chronic"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_129"
+      "attribute": ["domain=climate", "code=SLR_SALT_INTRUSION", "mechanism=exposure", "temporal_profile=chronic"]
     },
     {
       "id": "at:AI_RAT_0122",
@@ -10581,8 +10538,7 @@
       "broader": "at:AI_RAT_0016",
       "reviewStatus": "validated in the effectiveness review",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=DROUGHT_MET", "mechanism=amount", "temporal_profile=seasonal/multi-year"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_103"
+      "attribute": ["domain=climate", "code=DROUGHT_MET", "mechanism=amount", "temporal_profile=seasonal/multi-year"]
     },
     {
       "id": "at:AI_RAT_0126",
@@ -10596,8 +10552,7 @@
       "broader": "at:AI_RAT_0016",
       "reviewStatus": "validated in the effectiveness review",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=DROUGHT_HYDRO", "mechanism=exposure", "temporal_profile=seasonal/multi-year"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_105"
+      "attribute": ["domain=climate", "code=DROUGHT_HYDRO", "mechanism=exposure", "temporal_profile=seasonal/multi-year"]
     },
     {
       "id": "at:AI_RAT_0127",
@@ -10611,8 +10566,7 @@
       "broader": "at:AI_RAT_0016",
       "reviewStatus": "validated in the effectiveness review",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=DROUGHT_AGRIC", "mechanism=exposure", "temporal_profile=seasonal (chronic)"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_104"
+      "attribute": ["domain=climate", "code=DROUGHT_AGRIC", "mechanism=exposure", "temporal_profile=seasonal (chronic)"]
     },
     {
       "id": "at:AI_RAT_0128",
@@ -10696,8 +10650,7 @@
       "broader": "at:AI_RAT_0025",
       "reviewStatus": "validated in the effectiveness review",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=TEMP_EXT_SST", "mechanism=extreme", "temporal_profile=days–months (acute)"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_132"
+      "attribute": ["domain=climate", "code=TEMP_EXT_SST", "mechanism=extreme", "temporal_profile=days–months (acute)"]
     },
     {
       "id": "at:AI_RAT_0134",
@@ -10711,8 +10664,7 @@
       "broader": "at:AI_RAT_0025",
       "reviewStatus": "validated in the effectiveness review",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=TEMP_EXT_HEAT", "mechanism=extreme", "temporal_profile=days–weeks (acute)"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_107"
+      "attribute": ["domain=climate", "code=TEMP_EXT_HEAT", "mechanism=extreme", "temporal_profile=days–weeks (acute)"]
     },
     {
       "id": "at:AI_RAT_0135",
@@ -10726,8 +10678,7 @@
       "broader": "at:AI_RAT_0025",
       "reviewStatus": "validated in the effectiveness review",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=HEAT_WAVE", "mechanism=extreme", "temporal_profile=multi-day (acute)"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_107"
+      "attribute": ["domain=climate", "code=HEAT_WAVE", "mechanism=extreme", "temporal_profile=multi-day (acute)"]
     },
     {
       "id": "at:AI_RAT_0136",
@@ -10783,8 +10734,7 @@
       "broader": "at:AI_RAT_0025",
       "reviewStatus": "draft",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=TEMP_EXTREME", "mechanism=extreme", "temporal_profile=hours–days (acute)"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_162"
+      "attribute": ["domain=climate", "code=TEMP_EXTREME", "mechanism=extreme", "temporal_profile=hours–days (acute)"]
     },
     {
       "id": "at:AI_RAT_0140",
@@ -10868,8 +10818,7 @@
       "broader": "at:AI_RAT_0024",
       "reviewStatus": "validated in the effectiveness review",
       "origin": ["effectiveness"],
-      "attribute": ["domain=climate", "code=STORM_HAIL", "mechanism=extreme", "temporal_profile=acute"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_115"
+      "attribute": ["domain=climate", "code=STORM_HAIL", "mechanism=extreme", "temporal_profile=acute"]
     },
     {
       "id": "at:AI_RAT_0146",
@@ -12867,8 +12816,7 @@
       "broader": "at:AI_RES_0067",
       "narrower": ["at:AI_RES_0106", "at:AI_RES_0107", "at:AI_RES_0108"],
       "reviewStatus": "draft",
-      "origin": ["effectiveness"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OTC_118"
+      "origin": ["effectiveness"]
     },
     {
       "id": "at:AI_RES_0106",
@@ -13289,8 +13237,7 @@
       "broader": "at:AI_RES_0137",
       "reviewStatus": "draft",
       "origin": ["effectiveness"],
-      "attribute": ["indicator=ton of carbon per hectare"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OTC_106"
+      "attribute": ["indicator=ton of carbon per hectare"]
     },
     {
       "id": "at:AI_RES_0141",
@@ -14163,7 +14110,7 @@
       "broader": "at:AI_RES_0212",
       "narrower": ["at:AI_RES_0214", "at:AI_RES_0215", "at:AI_RES_0216", "at:AI_RES_0217", "at:AI_RES_0218", "at:AI_RES_0219", "at:AI_RES_0220", "at:AI_RES_0221"],
       "reviewStatus": "draft",
-      "origin": ["effectiveness", "grey-literature template"],
+      "origin": ["effectiveness"],
       "attribute": ["example_units=any (record as stated)"]
     },
     {
@@ -14174,8 +14121,7 @@
       "prefLabel": "adaptive capacity",
       "broader": "at:AI_RES_0213",
       "reviewStatus": "draft",
-      "origin": ["effectiveness"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OTC_052"
+      "origin": ["effectiveness"]
     },
     {
       "id": "at:AI_RES_0215",
@@ -14185,8 +14131,7 @@
       "prefLabel": "coping capacity",
       "broader": "at:AI_RES_0213",
       "reviewStatus": "draft",
-      "origin": ["effectiveness"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OTC_051"
+      "origin": ["effectiveness"]
     },
     {
       "id": "at:AI_RES_0216",
@@ -14206,8 +14151,7 @@
       "prefLabel": "maladaptation",
       "broader": "at:AI_RES_0213",
       "reviewStatus": "draft",
-      "origin": ["effectiveness"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OTC_119"
+      "origin": ["effectiveness"]
     },
     {
       "id": "at:AI_RES_0218",
@@ -18204,7 +18148,7 @@
       "broader": "at:AI_OTH_0001",
       "editorialNote": "To solve: definitions differ between pieces; listed in more than one place",
       "reviewStatus": "draft",
-      "origin": ["effectiveness", "grey-literature template"]
+      "origin": ["effectiveness"]
     },
     {
       "id": "at:AI_OTH_0013",
@@ -18264,7 +18208,7 @@
       "source": "vocab review",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_ACT_0060",
@@ -18276,7 +18220,7 @@
       "source": "vocab review",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_BEN_0067",
@@ -18289,7 +18233,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0068",
@@ -18301,7 +18245,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0069",
@@ -18314,7 +18258,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0070",
@@ -18326,7 +18270,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0071",
@@ -18338,7 +18282,7 @@
       "source": "vocab review",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_BEN_0072",
@@ -18350,7 +18294,7 @@
       "source": "vocab review",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_BEN_0073",
@@ -18362,7 +18306,7 @@
       "source": "vocab review",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_BEN_0074",
@@ -18375,7 +18319,7 @@
       "source": "vocab review",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_SEC_0412",
@@ -18387,7 +18331,7 @@
       "source": "Lucy template readme",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_SEC_0413",
@@ -18399,7 +18343,7 @@
       "source": "vocab review",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_SEC_0414",
@@ -18411,7 +18355,7 @@
       "source": "vocab review",
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_PRJ_0031",
@@ -18424,7 +18368,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_PRJ_0006",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_PRJ_0032",
@@ -18437,7 +18381,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_PRJ_0006",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_PRJ_0033",
@@ -18449,7 +18393,7 @@
       "source": "proposed",
       "broader": "at:AI_PRJ_0006",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_PRJ_0034",
@@ -18461,7 +18405,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_PRJ_0006",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_PRJ_0035",
@@ -18473,7 +18417,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_PRJ_0006",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_PRJ_0036",
@@ -18485,7 +18429,7 @@
       "source": "proposed",
       "broader": "at:AI_PRJ_0006",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_PRJ_0037",
@@ -18497,7 +18441,7 @@
       "source": "proposed",
       "broader": "at:AI_PRJ_0006",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_PRJ_0038",
@@ -18509,7 +18453,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_PRJ_0006",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_PRJ_0039",
@@ -18521,7 +18465,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_PRJ_0006",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0075",
@@ -18533,7 +18477,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_BEN_0076"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0076",
@@ -18544,7 +18488,7 @@
       "broader": "at:AI_BEN_0075",
       "narrower": ["at:AI_BEN_0077", "at:AI_BEN_0078", "at:AI_BEN_0079", "at:AI_BEN_0080", "at:AI_BEN_0081", "at:AI_BEN_0082", "at:AI_BEN_0083", "at:AI_BEN_0084", "at:AI_BEN_0085", "at:AI_BEN_0086", "at:AI_BEN_0087", "at:AI_BEN_0088", "at:AI_BEN_0089", "at:AI_BEN_0090"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0077",
@@ -18556,7 +18500,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0078",
@@ -18569,7 +18513,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0079",
@@ -18581,7 +18525,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0080",
@@ -18593,7 +18537,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0081",
@@ -18605,7 +18549,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0082",
@@ -18618,7 +18562,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0083",
@@ -18630,7 +18574,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0084",
@@ -18642,7 +18586,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0085",
@@ -18654,7 +18598,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0086",
@@ -18667,7 +18611,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0087",
@@ -18680,7 +18624,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0088",
@@ -18693,7 +18637,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0089",
@@ -18705,7 +18649,7 @@
       "source": "proposed",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_BEN_0090",
@@ -18717,7 +18661,7 @@
       "source": "vocab review",
       "broader": "at:AI_BEN_0076",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_EVD_0042",
@@ -18729,7 +18673,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_EVD_0043"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_EVD_0043",
@@ -18740,7 +18684,7 @@
       "broader": "at:AI_EVD_0042",
       "narrower": ["at:AI_EVD_0044", "at:AI_EVD_0045", "at:AI_EVD_0046", "at:AI_EVD_0047", "at:AI_EVD_0048", "at:AI_EVD_0049", "at:AI_EVD_0050", "at:AI_EVD_0051", "at:AI_EVD_0052", "at:AI_EVD_0053", "at:AI_EVD_0054", "at:AI_EVD_0055", "at:AI_EVD_0056", "at:AI_EVD_0057"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_EVD_0044",
@@ -18752,7 +18696,7 @@
       "source": "proposed",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_EVD_0045",
@@ -18764,7 +18708,7 @@
       "source": "proposed",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_EVD_0046",
@@ -18777,7 +18721,7 @@
       "source": "proposed",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_EVD_0047",
@@ -18790,7 +18734,7 @@
       "source": "proposed",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_EVD_0048",
@@ -18803,7 +18747,7 @@
       "source": "proposed",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_EVD_0049",
@@ -18816,7 +18760,7 @@
       "source": "proposed",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_EVD_0050",
@@ -18829,7 +18773,7 @@
       "source": "proposed",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_EVD_0051",
@@ -18842,7 +18786,7 @@
       "source": "proposed",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_EVD_0052",
@@ -18854,7 +18798,7 @@
       "source": "proposed",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_EVD_0053",
@@ -18866,7 +18810,7 @@
       "source": "proposed",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_EVD_0054",
@@ -18878,7 +18822,7 @@
       "source": "vocab review",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_EVD_0055",
@@ -18890,7 +18834,7 @@
       "source": "vocab review",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_EVD_0056",
@@ -18902,7 +18846,7 @@
       "source": "vocab review",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_EVD_0057",
@@ -18914,7 +18858,7 @@
       "source": "vocab review",
       "broader": "at:AI_EVD_0043",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_RES_0230",
@@ -18926,7 +18870,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_RES_0231"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_RES_0231",
@@ -18937,7 +18881,7 @@
       "broader": "at:AI_RES_0230",
       "narrower": ["at:AI_RES_0232", "at:AI_RES_0233", "at:AI_RES_0234", "at:AI_RES_0235", "at:AI_RES_0236", "at:AI_RES_0237", "at:AI_RES_0238", "at:AI_RES_0239", "at:AI_RES_0240", "at:AI_RES_0241", "at:AI_RES_0242", "at:AI_RES_0243", "at:AI_RES_0244", "at:AI_RES_0245", "at:AI_RES_0246", "at:AI_RES_0247", "at:AI_RES_0248", "at:AI_RES_0249", "at:AI_RES_0250", "at:AI_RES_0251", "at:AI_RES_0252", "at:AI_RES_0253", "at:AI_RES_0254", "at:AI_RES_0255", "at:AI_RES_0256", "at:AI_RES_0257", "at:AI_RES_0258", "at:AI_RES_0259", "at:AI_RES_0260", "at:AI_RES_0261", "at:AI_RES_0262", "at:AI_RES_0263", "at:AI_RES_0264", "at:AI_RES_0265", "at:AI_RES_0266", "at:AI_RES_0267", "at:AI_RES_0268", "at:AI_RES_0269", "at:AI_RES_0270", "at:AI_RES_0271", "at:AI_RES_0272", "at:AI_RES_0273", "at:AI_RES_0274", "at:AI_RES_0275", "at:AI_RES_0276", "at:AI_RES_0277", "at:AI_RES_0278", "at:AI_RES_0279", "at:AI_RES_0280", "at:AI_RES_0281", "at:AI_RES_0282", "at:AI_RES_0283", "at:AI_RES_0284", "at:AI_RES_0285", "at:AI_RES_0286", "at:AI_RES_0287", "at:AI_RES_0288", "at:AI_RES_0289", "at:AI_RES_0290", "at:AI_RES_0291", "at:AI_RES_0292", "at:AI_RES_0293", "at:AI_RES_0294"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_RES_0232",
@@ -18949,7 +18893,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=individuals", "% of beneficiaries"]
     },
     {
@@ -18962,7 +18906,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=hectares"]
     },
     {
@@ -18975,9 +18919,8 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
-      "attribute": ["example_units=tCO₂e"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OTC_106"
+      "origin": ["grey-literature template (list of the template)"],
+      "attribute": ["example_units=tCO₂e"]
     },
     {
       "id": "at:AI_RES_0235",
@@ -18989,7 +18932,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=organizations", "groups"]
     },
     {
@@ -19002,7 +18945,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=individuals", "households"]
     },
     {
@@ -19016,7 +18959,7 @@
       "source": "Andreea taxonomy",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["effectiveness (as worded in the grey-literature template)"],
       "attribute": ["example_units=kg/hectare", "tonnes/hectare", "% change"]
     },
     {
@@ -19030,7 +18973,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=individuals", "households"]
     },
     {
@@ -19043,7 +18986,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=individuals", "number of trainings"]
     },
     {
@@ -19056,7 +18999,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=groups"]
     },
     {
@@ -19069,7 +19012,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=individuals", "households"]
     },
     {
@@ -19082,7 +19025,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=tCO₂e"]
     },
     {
@@ -19095,7 +19038,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=kg", "tonnes", "% change"]
     },
     {
@@ -19108,7 +19051,7 @@
       "source": "Andreea taxonomy",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["effectiveness (as worded in the grey-literature template)"],
       "attribute": ["example_units=USD", "local currency", "% change"]
     },
     {
@@ -19122,7 +19065,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=number of structures built", "km"]
     },
     {
@@ -19136,7 +19079,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=hectares"]
     },
     {
@@ -19149,7 +19092,7 @@
       "source": "Andreea taxonomy",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["effectiveness (as worded in the grey-literature template)"],
       "attribute": ["example_units=individuals", "days"]
     },
     {
@@ -19163,7 +19106,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=hectares"]
     },
     {
@@ -19177,7 +19120,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=hectares", "% of beneficiaries"]
     },
     {
@@ -19191,7 +19134,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=heads of livestock"]
     },
     {
@@ -19204,7 +19147,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=individuals", "households"]
     },
     {
@@ -19217,7 +19160,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=heads of livestock"]
     },
     {
@@ -19230,7 +19173,7 @@
       "source": "Andreea taxonomy",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["effectiveness (as worded in the grey-literature template)"],
       "attribute": ["example_units=% change"]
     },
     {
@@ -19243,7 +19186,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=individuals", "organizations"]
     },
     {
@@ -19256,7 +19199,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=organizations"]
     },
     {
@@ -19269,7 +19212,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=individuals", "households"]
     },
     {
@@ -19282,7 +19225,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=% change", "tonnes/hectare"]
     },
     {
@@ -19295,7 +19238,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=hectares"]
     },
     {
@@ -19308,7 +19251,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=individuals", "households"]
     },
     {
@@ -19321,7 +19264,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=households"]
     },
     {
@@ -19334,7 +19277,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=litres", "m³"]
     },
     {
@@ -19347,7 +19290,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=litres", "m³"]
     },
     {
@@ -19360,7 +19303,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=individuals", "organizations"]
     },
     {
@@ -19373,7 +19316,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=individuals", "% of beneficiaries"]
     },
     {
@@ -19386,7 +19329,7 @@
       "source": "proposed",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey-literature template (list of the template)"],
       "attribute": ["example_units=individuals", "% of beneficiaries"]
     },
     {
@@ -19399,7 +19342,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19412,7 +19355,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19425,7 +19368,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19438,7 +19381,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19451,7 +19394,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19464,7 +19407,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19477,7 +19420,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19490,7 +19433,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19503,7 +19446,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19516,7 +19459,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19529,7 +19472,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19543,7 +19486,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19557,7 +19500,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19571,7 +19514,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19585,7 +19528,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19599,7 +19542,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19613,7 +19556,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19627,7 +19570,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19641,7 +19584,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19655,7 +19598,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19669,7 +19612,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units="]
     },
     {
@@ -19682,7 +19625,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units=tonnes sold", "USD", "% increase in sales", "farmers"]
     },
     {
@@ -19695,7 +19638,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units=agreements", "plans", "ha"]
     },
     {
@@ -19708,7 +19651,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units=ha", "% of cropped area"]
     },
     {
@@ -19721,7 +19664,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units=trees", "seedlings", "%"]
     },
     {
@@ -19734,7 +19677,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units=USD"]
     },
     {
@@ -19747,7 +19690,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units=pupils", "hours of travel time", "%"]
     },
     {
@@ -19760,7 +19703,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units=score"]
     },
     {
@@ -19773,7 +19716,7 @@
       "source": "vocab review",
       "broader": "at:AI_RES_0231",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
+      "origin": ["grey literature (proposed from the review of the documents)"],
       "attribute": ["example_units=workshops", "campaigns", "meetings"]
     },
     {
@@ -19785,7 +19728,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_OTH_0018", "at:AI_OTH_0019", "at:AI_OTH_0020", "at:AI_OTH_0021"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0018",
@@ -19797,7 +19740,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0017",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0019",
@@ -19809,7 +19752,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0017",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0020",
@@ -19821,7 +19764,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0017",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0021",
@@ -19833,7 +19776,7 @@
       "source": "proposed",
       "broader": "at:AI_OTH_0017",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0022",
@@ -19844,7 +19787,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_OTH_0023", "at:AI_OTH_0024", "at:AI_OTH_0025", "at:AI_OTH_0026", "at:AI_OTH_0027", "at:AI_OTH_0028", "at:AI_OTH_0029", "at:AI_OTH_0030", "at:AI_OTH_0031", "at:AI_OTH_0032", "at:AI_OTH_0033", "at:AI_OTH_0034", "at:AI_OTH_0035", "at:AI_OTH_0036", "at:AI_OTH_0037", "at:AI_OTH_0038", "at:AI_OTH_0039", "at:AI_OTH_0040", "at:AI_OTH_0041"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0023",
@@ -19857,7 +19800,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0024",
@@ -19870,7 +19813,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0025",
@@ -19882,7 +19825,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0026",
@@ -19894,7 +19837,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0027",
@@ -19906,7 +19849,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0028",
@@ -19919,7 +19862,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0029",
@@ -19932,7 +19875,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0030",
@@ -19944,7 +19887,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0031",
@@ -19957,7 +19900,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0032",
@@ -19969,7 +19912,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0033",
@@ -19981,7 +19924,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0034",
@@ -19994,8 +19937,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"],
-      "closeMatch": "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_265"
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0035",
@@ -20007,7 +19949,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0036",
@@ -20019,7 +19961,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0037",
@@ -20031,7 +19973,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0038",
@@ -20043,7 +19985,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0039",
@@ -20055,7 +19997,7 @@
       "source": "proposed",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0040",
@@ -20067,7 +20009,7 @@
       "source": "vocab review",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_OTH_0041",
@@ -20079,7 +20021,7 @@
       "source": "vocab review",
       "broader": "at:AI_OTH_0022",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey literature (proposed from the review of the documents)"]
     },
     {
       "id": "at:AI_OTH_0042",
@@ -20090,7 +20032,7 @@
       "topConceptOf": "https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme",
       "narrower": ["at:AI_OTH_0043", "at:AI_OTH_0044", "at:AI_OTH_0045", "at:AI_OTH_0046"],
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0043",
@@ -20102,7 +20044,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0042",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0044",
@@ -20114,7 +20056,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0042",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0045",
@@ -20126,7 +20068,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0042",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     },
     {
       "id": "at:AI_OTH_0046",
@@ -20138,7 +20080,7 @@
       "source": "Lucy template readme",
       "broader": "at:AI_OTH_0042",
       "reviewStatus": "draft",
-      "origin": ["grey-literature template"]
+      "origin": ["grey-literature template (list of the template)"]
     }
   ]
 }

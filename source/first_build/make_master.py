@@ -3,17 +3,15 @@
 #   implementation  Implementation/Keywords_implementation and effectiveness_updated_042026.xlsx   (the backbone)
 #   effectiveness   Effectiveness/Taxonomy/AdaptationTaxonomy.xlsx
 #   template        Grey Literature/01_Protocol/grey_lit_control_vocab.xlsx
-# Reads the sheet dumps in dump/ and, only to record links, master_v6.csv of the CGIAR Climate Taxonomy.
-# No term and no definition is taken from the CGIAR Climate Taxonomy.
+# Reads the sheet dumps in dump/. Nothing is taken from another taxonomy.
 # Writes adaptation-taxonomy/source/adaptation_taxonomy.csv and facets.csv, and draft/ (long table, conflicts, summary).
-# Usage: python make_master.py <path to master_v6.csv>
+# Usage: python make_master.py
 import csv, os, re, sys, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DUMP = os.path.join(HERE, "dump")
 OUT = os.path.join(HERE, "draft")
 REPO = os.path.join(HERE, "adaptation-taxonomy")
-MASTER = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(os.path.join(REPO, "source"), exist_ok=True)
 
@@ -225,7 +223,23 @@ for (facet, key), rs in groups.items():
         if r["label"].lower() != pos["label"].lower():
             syns.setdefault(r["label"].lower(), r["label"])
     m["synonyms"] = "; ".join(syns.values())
-    m["origin"] = "; ".join(sorted({r["piece"] for r in rs}, key=lambda p: PIECE_ORDER[p]))      # a group name counts for the piece that uses it
+    # Where the term comes from. A group name counts for the piece that uses it. The template lists were themselves built
+    # from the two other pieces and from additions: a term the template shares with another piece comes from that piece;
+    # the template is named only for a term found nowhere else, with what its own source column says.
+    pieces = {r["piece"] for r in rs}
+    tsrc = {r["status"] for r in rs if r["piece"] == TPL and not r["group_only"]}
+    if pieces == {TPL}:
+        if "Lucy vocabulary" in tsrc:
+            origin = [IMP + " (as worded in the grey-literature template)"]
+        elif "Andreea taxonomy" in tsrc:
+            origin = [EFF + " (as worded in the grey-literature template)"]
+        elif "vocab review" in tsrc:
+            origin = ["grey literature (proposed from the review of the documents)"]
+        else:
+            origin = [TPL + " (list of the template)"]
+    else:
+        origin = sorted(pieces - {TPL}, key=lambda q: PIECE_ORDER[q])
+    m["origin"] = "; ".join(origin)
     m["status"] = "validated" if any(r["status"] == "validated" for r in rs) else ""
     m["attributes"] = "; ".join(collections.OrderedDict((a, 1) for r in rs for a in r["attributes"].split("; ") if a))
     m["conflict"] = ""
@@ -273,35 +287,6 @@ def top(m):
     return m["label"]
 
 
-# =============== 6. links to the CGIAR Climate Taxonomy (the link only: no term and no definition is taken) ===============
-with open(MASTER, encoding="utf-8-sig") as fh:
-    master = [{k: (v or "").strip() for k, v in t.items()} for t in csv.DictReader(fh)]
-m_label, m_syn = {}, {}
-for t in master:
-    m_label.setdefault(norm(t["Term"]), t)
-    for s in t["Synonyms"].split(";"):
-        if s.strip():
-            m_syn.setdefault(norm(s), t)
-linked = set()
-for m in merged:
-    k = norm(m["label"]); hit, kind = None, ""
-    if m["label"] in (H_EFF, H_TPL):
-        pass
-    elif k in m_label:
-        hit, kind = m_label[k], "same label"
-    elif k in m_syn:
-        hit, kind = m_syn[k], "synonym in the CGIAR taxonomy"
-    else:
-        for s in m["synonyms"].split("; "):
-            if s and norm(s) in m_label:
-                hit, kind = m_label[norm(s)], "synonym in this taxonomy"
-                break
-    if hit and hit["Tagging role"] != "Stand-alone":       # the CGIAR site publishes only its stand-alone terms
-        hit = None
-    m["cgiar_id"], m["cgiar_term"], m["cgiar_match"] = (hit["ID"], hit["Term"], kind) if hit else ("", "", "")
-    if hit:
-        linked.add(hit["ID"])
-
 # =============== 7. identifiers, levels, files ===============
 FACETS = [
     (F_PRJ, "PRJ", "general", "What describes a project or a document: document type and evidence depth."),
@@ -336,7 +321,7 @@ for m in merged:
         m["definition_source"] = ""
 
 COLS = ["id", "facet", "level", "parent_id", "term", "definition", "definition_source", "synonyms", "review_status", "origin",
-        "placed", "attributes", "note", "also_in_facets", "cgiar_id", "cgiar_term", "cgiar_match"]
+        "placed", "attributes", "note", "also_in_facets"]
 with open(os.path.join(REPO, "source", "adaptation_taxonomy.csv"), "w", newline="", encoding="utf-8") as fh:
     w = csv.DictWriter(fh, COLS, extrasaction="ignore"); w.writeheader(); w.writerows(merged)
 with open(os.path.join(REPO, "source", "facets.csv"), "w", newline="", encoding="utf-8") as fh:
@@ -367,8 +352,6 @@ nd = [m for m in merged if not m["definition"]]
 P(f"without a definition: {len(nd)}; of which ERA products (sheet of crops and animals): {sum(1 for m in nd if 'products' in m['sheet'])}")
 P(f"conflicts to solve: {len(conflicts)} ({sum(1 for x in conflicts if 'definitions differ' in x['conflict'])} with definitions that differ, "
   f"{sum(1 for x in conflicts if 'more than one place' in x['conflict'])} listed in more than one place); labels used in more than one facet: {len(cross)}")
-P(f"terms with a link to a CGIAR Climate Taxonomy term: {sum(1 for m in merged if m['cgiar_id'])} ({len(linked)} distinct CGIAR terms): "
-  + str(dict(collections.Counter(m['cgiar_match'] for m in merged if m['cgiar_id']))))
 P("review status: " + str(dict(collections.Counter(m["review_status"] for m in merged))))
 P("levels: " + str(dict(sorted(collections.Counter(m["level"] for m in merged).items()))))
 P("template lists left out as template mechanics: " + ", ".join(f"{k} ({v})" for k, v in mech_n.items()))

@@ -11,10 +11,9 @@
     dcterms:creator "Adaptation Insights (Andreea Nowak, Lucy Njuguna, Lolita Muller), Alliance of Bioversity International and CIAT"@en ;
     dcterms:modified "2026-12-10"^^xsd:date ;
     owl:versionInfo "0.1.0-draft" ;
-    skos:note "Status: working draft. Working draft, not final. Definitions are being completed and the terms have not been validated as a whole. Identifiers are provisional."@en ;
-    rdfs:seeAlso <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/> .
+    skos:note "Status: working draft. Working draft, not final. Definitions are being completed and the terms have not been validated as a whole. Identifiers are provisional."@en .
 ai:reviewStatus a owl:DatatypeProperty ; rdfs:label "review status"@en ; rdfs:comment "validated in the effectiveness review: Marked validated in the effectiveness taxonomy (rationale terms, September 2025). draft: Taken from one of the three vocabulary pieces. Not validated."@en .
-ai:origin a owl:DatatypeProperty ; rdfs:label "origin"@en ; rdfs:comment "The vocabulary piece or pieces the term comes from: implementation, effectiveness, grey-literature template."@en .
+ai:origin a owl:DatatypeProperty ; rdfs:label "origin"@en ; rdfs:comment "Where the term comes from: the implementation keywords workbook, the effectiveness taxonomy, or the grey-literature work (a list of the extraction template, or a term proposed from the review of the documents)."@en .
 ai:attribute a owl:DatatypeProperty ; rdfs:label "attribute"@en ; rdfs:comment "A detail carried over from the source sheet, written name=value (for example location=on farm)."@en .
 at:facet-rationale a skos:Collection ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -198,7 +197,7 @@ at:AI_PRJ_0015 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_PRJ_0006 ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_PRJ_0016 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -306,7 +305,7 @@ at:AI_PRJ_0028 a skos:Concept ;
     skos:broader at:AI_PRJ_0027 ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_PRJ_0029 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -317,7 +316,7 @@ at:AI_PRJ_0029 a skos:Concept ;
     skos:broader at:AI_PRJ_0027 ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_PRJ_0030 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -328,7 +327,7 @@ at:AI_PRJ_0030 a skos:Concept ;
     skos:broader at:AI_PRJ_0027 ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_SCA_0001 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -339,7 +338,7 @@ at:AI_SCA_0001 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_SCA_0002 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -349,7 +348,7 @@ at:AI_SCA_0002 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_SCA_0003 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -359,7 +358,7 @@ at:AI_SCA_0003 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_SCA_0004 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -369,7 +368,7 @@ at:AI_SCA_0004 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_SCA_0005 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -379,7 +378,7 @@ at:AI_SCA_0005 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_SCA_0006 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -390,7 +389,7 @@ at:AI_SCA_0006 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_SEC_0001 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -402,7 +401,7 @@ at:AI_SEC_0001 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:narrower at:AI_SEC_0002 , at:AI_SEC_0003 , at:AI_SEC_0004 , at:AI_SEC_0005 , at:AI_SEC_0006 ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" ;
+    ai:origin "implementation" ;
     ai:attribute "keyword_type=generic" .
 
 at:AI_SEC_0002 a skos:Concept ;
@@ -460,7 +459,7 @@ at:AI_SEC_0007 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:narrower at:AI_SEC_0008 , at:AI_SEC_0009 , at:AI_SEC_0010 , at:AI_SEC_0011 , at:AI_SEC_0012 , at:AI_SEC_0013 , at:AI_SEC_0014 , at:AI_SEC_0015 ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_SEC_0008 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -547,9 +546,8 @@ at:AI_SEC_0016 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:narrower at:AI_SEC_0017 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_270> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_SEC_0017 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -569,7 +567,7 @@ at:AI_SEC_0018 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:narrower at:AI_SEC_0019 , at:AI_SEC_0020 , at:AI_SEC_0021 , at:AI_SEC_0022 , at:AI_SEC_0023 , at:AI_SEC_0024 , at:AI_SEC_0025 , at:AI_SEC_0026 , at:AI_SEC_0027 , at:AI_SEC_0028 , at:AI_SEC_0029 , at:AI_SEC_0030 , at:AI_SEC_0031 ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_SEC_0019 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -699,7 +697,7 @@ at:AI_SEC_0032 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:narrower at:AI_SEC_0033 , at:AI_SEC_0034 , at:AI_SEC_0035 , at:AI_SEC_0036 ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_SEC_0033 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -765,7 +763,7 @@ at:AI_SEC_0039 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:narrower at:AI_SEC_0040 , at:AI_SEC_0041 ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_SEC_0040 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -809,7 +807,6 @@ at:AI_RAT_0003 a skos:Concept ;
     skos:notation "AI_RAT_0003" ;
     skos:prefLabel "climate"@en ;
     skos:broader at:AI_RAT_0002 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CDI_10> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -858,7 +855,6 @@ at:AI_RAT_0009 a skos:Concept ;
     skos:notation "AI_RAT_0009" ;
     skos:prefLabel "climate hazard"@en ;
     skos:broader at:AI_RAT_0002 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_100> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -867,7 +863,6 @@ at:AI_RAT_0010 a skos:Concept ;
     skos:notation "AI_RAT_0010" ;
     skos:prefLabel "climate risk"@en ;
     skos:broader at:AI_RAT_0002 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_01> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -884,7 +879,6 @@ at:AI_RAT_0012 a skos:Concept ;
     skos:notation "AI_RAT_0012" ;
     skos:prefLabel "climate shock"@en ;
     skos:broader at:AI_RAT_0002 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_09> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -919,7 +913,6 @@ at:AI_RAT_0016 a skos:Concept ;
     skos:prefLabel "drought"@en ;
     skos:broader at:AI_RAT_0015 ;
     skos:narrower at:AI_RAT_0123 , at:AI_RAT_0124 , at:AI_RAT_0125 , at:AI_RAT_0126 , at:AI_RAT_0127 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_102> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -930,7 +923,6 @@ at:AI_RAT_0017 a skos:Concept ;
     skos:altLabel "floods"@en ;
     skos:broader at:AI_RAT_0015 ;
     skos:narrower at:AI_RAT_0117 , at:AI_RAT_0118 , at:AI_RAT_0119 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_122> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -939,7 +931,6 @@ at:AI_RAT_0018 a skos:Concept ;
     skos:notation "AI_RAT_0018" ;
     skos:prefLabel "flooding"@en ;
     skos:broader at:AI_RAT_0015 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_122> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -982,7 +973,6 @@ at:AI_RAT_0023 a skos:Concept ;
     skos:prefLabel "sea level rise"@en ;
     skos:broader at:AI_RAT_0015 ;
     skos:narrower at:AI_RAT_0120 , at:AI_RAT_0121 , at:AI_RAT_0122 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_127> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -993,7 +983,6 @@ at:AI_RAT_0024 a skos:Concept ;
     skos:altLabel "storms"@en ;
     skos:broader at:AI_RAT_0015 ;
     skos:narrower at:AI_RAT_0143 , at:AI_RAT_0144 , at:AI_RAT_0145 , at:AI_RAT_0146 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_113> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -1102,7 +1091,6 @@ at:AI_RAT_0037 a skos:Concept ;
     skos:notation "AI_RAT_0037" ;
     skos:prefLabel "salinity intrusion"@en ;
     skos:broader at:AI_RAT_0029 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_129> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -1684,7 +1672,6 @@ at:AI_RAT_0101 a skos:Concept ;
     skos:notation "AI_RAT_0101" ;
     skos:prefLabel "windstorm"@en ;
     skos:broader at:AI_RAT_0015 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_113> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -1709,7 +1696,6 @@ at:AI_RAT_0104 a skos:Concept ;
     skos:notation "AI_RAT_0104" ;
     skos:prefLabel "wildfire"@en ;
     skos:broader at:AI_RAT_0015 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_111> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -1734,7 +1720,6 @@ at:AI_RAT_0107 a skos:Concept ;
     skos:notation "AI_RAT_0107" ;
     skos:prefLabel "ocean acidification"@en ;
     skos:broader at:AI_RAT_0015 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_134> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -1842,7 +1827,6 @@ at:AI_STR_0007 a skos:Concept ;
     skos:definition "the establishment of a forest or stand of trees in an area where there was no previous tree cover, enhancing carbon capture and biodiversity."@en ;
     dcterms:source "ipcc adaptation needs (definition from GPT, as noted in the workbook)" ;
     skos:broader at:AI_STR_0006 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_244> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" ;
     ai:attribute "location=off farm" .
@@ -1916,7 +1900,6 @@ at:AI_STR_0014 a skos:Concept ;
     skos:definition "replanting forest areas that have been depleted, usually due to deforestation, to restore ecological balance."@en ;
     dcterms:source "ipcc adaptation needs (definition from GPT, as noted in the workbook)" ;
     skos:broader at:AI_STR_0006 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_245> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" ;
     ai:attribute "location=off farm" .
@@ -2614,7 +2597,6 @@ at:AI_STR_0078 a skos:Concept ;
     skos:definition "strategies developed at a local level to adjust to climate change impacts specifically tailored to local conditions and needs."@en ;
     dcterms:source "ipcc adaptation needs (definition from GPT, as noted in the workbook)" ;
     skos:broader at:AI_STR_0074 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OUT_093> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" ;
     ai:attribute "location=off farm" .
@@ -2637,7 +2619,6 @@ at:AI_STR_0080 a skos:Concept ;
     skos:definition "government-initiated strategies to address the impacts of climate change at a national level, focusing on resilience and adaptation measures."@en ;
     dcterms:source "ipcc adaptation needs (definition from GPT, as noted in the workbook)" ;
     skos:broader at:AI_STR_0074 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OUT_043> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" ;
     ai:attribute "location=off farm" .
@@ -3150,7 +3131,6 @@ at:AI_STR_0128 a skos:Concept ;
     skos:definition "for compelling reasons of sudden or progressive changes in the environment that adversely affect their lives or living conditions, are obliged to leave their habitual homes, or choose to do so, either temporarily or permanently, and who move either within their country or abroad volontaly or involuntarly"@en ;
     dcterms:source "almulhim" ;
     skos:broader at:AI_STR_0127 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_170> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" ;
     ai:attribute "location=off farm" .
@@ -3588,7 +3568,6 @@ at:AI_STR_0168 a skos:Concept ;
     dcterms:source "ipcc chapter 5" ;
     skos:broader at:AI_STR_0167 ;
     skos:narrower at:AI_STR_0169 , at:AI_STR_0170 , at:AI_STR_0173 , at:AI_STR_0174 , at:AI_STR_0175 , at:AI_STR_0181 , at:AI_STR_0182 , at:AI_STR_0183 , at:AI_STR_0188 , at:AI_STR_0190 , at:AI_STR_0191 , at:AI_STR_0192 , at:AI_STR_0197 , at:AI_STR_0199 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_091> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -3609,7 +3588,6 @@ at:AI_STR_0170 a skos:Concept ;
     skos:prefLabel "climate forecast"@en ;
     skos:broader at:AI_STR_0168 ;
     skos:narrower at:AI_STR_0171 , at:AI_STR_0172 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OUT_089> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -3620,7 +3598,6 @@ at:AI_STR_0171 a skos:Concept ;
     skos:definition "long-range weather predictions that provide expectations of weather conditions over a season, aiding agricultural planning and resource management."@en ;
     dcterms:source "kadi et al, 2011 (definition from GPT, as noted in the workbook)" ;
     skos:broader at:AI_STR_0170 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OUT_098> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" ;
     ai:attribute "location=off farm" .
@@ -3665,7 +3642,6 @@ at:AI_STR_0175 a skos:Concept ;
     dcterms:source "agbehadji" ;
     skos:broader at:AI_STR_0168 ;
     skos:narrower at:AI_STR_0176 , at:AI_STR_0177 , at:AI_STR_0178 , at:AI_STR_0179 , at:AI_STR_0180 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OUT_016> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -3894,7 +3870,6 @@ at:AI_STR_0197 a skos:Concept ;
     skos:prefLabel "weather forecast"@en ;
     skos:broader at:AI_STR_0168 ;
     skos:narrower at:AI_STR_0198 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OUT_097> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -5133,7 +5108,6 @@ at:AI_STR_0311 a skos:Concept ;
     dcterms:source "gpt" ;
     skos:broader at:AI_STR_0267 ;
     skos:narrower at:AI_STR_0312 , at:AI_STR_0313 , at:AI_STR_0314 , at:AI_STR_0315 , at:AI_STR_0316 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_248> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -5144,7 +5118,6 @@ at:AI_STR_0312 a skos:Concept ;
     skos:definition "energy produced from organic materials, such as plant biomass or animal waste, which is renewable and can help reduce greenhouse gas emissions."@en ;
     dcterms:source "ipcc chapter 7 energy (definition from GPT, as noted in the workbook)" ;
     skos:broader at:AI_STR_0311 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_251> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" ;
     ai:attribute "location=off farm" .
@@ -6102,7 +6075,6 @@ at:AI_STR_0402 a skos:Concept ;
     skos:prefLabel "biogas"@en ;
     skos:broader at:AI_STR_0401 ;
     skos:narrower at:AI_STR_0403 , at:AI_STR_0404 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_265> ;
     skos:editorialNote "To solve: listed in more than one place"@en ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" ;
@@ -6805,7 +6777,6 @@ at:AI_STR_0470 a skos:Concept ;
     skos:prefLabel "water harvesting"@en ;
     skos:broader at:AI_STR_0460 ;
     skos:narrower at:AI_STR_0471 , at:AI_STR_0472 , at:AI_STR_0473 , at:AI_STR_0474 , at:AI_STR_0475 , at:AI_STR_0476 , at:AI_STR_0477 , at:AI_STR_0478 , at:AI_STR_0479 , at:AI_STR_0480 , at:AI_STR_0481 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_045> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" .
 
@@ -6979,7 +6950,7 @@ at:AI_ACT_0001 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0002 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -6989,7 +6960,7 @@ at:AI_ACT_0002 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0003 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -6999,7 +6970,7 @@ at:AI_ACT_0003 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0004 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7009,7 +6980,7 @@ at:AI_ACT_0004 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0005 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7020,7 +6991,7 @@ at:AI_ACT_0005 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0006 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7030,7 +7001,7 @@ at:AI_ACT_0006 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0007 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7040,7 +7011,7 @@ at:AI_ACT_0007 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0008 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7051,7 +7022,7 @@ at:AI_ACT_0008 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0009 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7062,7 +7033,7 @@ at:AI_ACT_0009 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0010 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7073,7 +7044,7 @@ at:AI_ACT_0010 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0011 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7084,7 +7055,7 @@ at:AI_ACT_0011 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0012 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7094,7 +7065,7 @@ at:AI_ACT_0012 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0013 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7105,7 +7076,7 @@ at:AI_ACT_0013 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0014 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7115,7 +7086,7 @@ at:AI_ACT_0014 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0015 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7126,7 +7097,7 @@ at:AI_ACT_0015 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0016 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7136,7 +7107,7 @@ at:AI_ACT_0016 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0017 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7146,7 +7117,7 @@ at:AI_ACT_0017 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0018 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7156,7 +7127,7 @@ at:AI_ACT_0018 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0019 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7166,7 +7137,7 @@ at:AI_ACT_0019 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0020 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7177,7 +7148,7 @@ at:AI_ACT_0020 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_ACT_0021 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7187,7 +7158,7 @@ at:AI_ACT_0021 a skos:Concept ;
     dcterms:source "implementation keywords workbook" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0001 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7199,7 +7170,7 @@ at:AI_BEN_0001 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0002 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7211,7 +7182,7 @@ at:AI_BEN_0002 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0003 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7222,7 +7193,7 @@ at:AI_BEN_0003 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0004 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7235,7 +7206,7 @@ at:AI_BEN_0004 a skos:Concept ;
     skos:narrower at:AI_BEN_0045 , at:AI_BEN_0046 , at:AI_BEN_0047 , at:AI_BEN_0048 , at:AI_BEN_0049 , at:AI_BEN_0050 , at:AI_BEN_0051 ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0005 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7246,7 +7217,7 @@ at:AI_BEN_0005 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0006 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7257,7 +7228,7 @@ at:AI_BEN_0006 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0007 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7269,7 +7240,7 @@ at:AI_BEN_0007 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "effectiveness" , "grey-literature template" ;
+    ai:origin "implementation" , "effectiveness" ;
     ai:attribute "adaptation_role=adaptor" , "effectiveness_role=beneficiary" .
 
 at:AI_BEN_0008 a skos:Concept ;
@@ -7281,7 +7252,7 @@ at:AI_BEN_0008 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0009 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7292,7 +7263,7 @@ at:AI_BEN_0009 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0010 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7304,7 +7275,7 @@ at:AI_BEN_0010 a skos:Concept ;
     skos:narrower at:AI_BEN_0041 , at:AI_BEN_0042 , at:AI_BEN_0043 , at:AI_BEN_0044 ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0011 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7315,7 +7286,7 @@ at:AI_BEN_0011 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0012 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7326,7 +7297,7 @@ at:AI_BEN_0012 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0013 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7337,7 +7308,7 @@ at:AI_BEN_0013 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0014 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7348,7 +7319,7 @@ at:AI_BEN_0014 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0015 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7360,7 +7331,7 @@ at:AI_BEN_0015 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0016 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7382,7 +7353,7 @@ at:AI_BEN_0017 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0018 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7393,7 +7364,7 @@ at:AI_BEN_0018 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0019 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7405,7 +7376,7 @@ at:AI_BEN_0019 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0020 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7416,7 +7387,7 @@ at:AI_BEN_0020 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0021 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7428,7 +7399,7 @@ at:AI_BEN_0021 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0022 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7450,7 +7421,7 @@ at:AI_BEN_0023 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0024 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7461,7 +7432,7 @@ at:AI_BEN_0024 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:editorialNote "To solve: definitions differ between pieces"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_BEN_0025 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -7890,7 +7861,6 @@ at:AI_RES_0045 a skos:Concept ;
     skos:notation "AI_RES_0045" ;
     skos:prefLabel "monitoring, reporting & verification"@en ;
     skos:broader at:AI_RES_0034 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_263> ;
     ai:reviewStatus "draft" ;
     ai:origin "implementation" ;
     ai:attribute "result_level=process" .
@@ -8557,7 +8527,7 @@ at:AI_FUN_0001 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_FUN_0002 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -8568,7 +8538,7 @@ at:AI_FUN_0002 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_FUN_0003 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -8578,7 +8548,7 @@ at:AI_FUN_0003 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_FUN_0004 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -8589,7 +8559,7 @@ at:AI_FUN_0004 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_FUN_0005 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -8600,7 +8570,7 @@ at:AI_FUN_0005 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "implementation" , "grey-literature template" .
+    ai:origin "implementation" .
 
 at:AI_RAT_0112 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -8610,7 +8580,6 @@ at:AI_RAT_0112 a skos:Concept ;
     skos:definition "Irregular timing, intensity, or spatial distribution of rainfall relative to seasonal norms (umbrella term)."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0020 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_116> ;
     ai:reviewStatus "draft" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=PREC_ERRATIC" , "mechanism=variability" , "temporal_profile=mixed (intra-seasonal/seasonal)" .
@@ -8671,7 +8640,6 @@ at:AI_RAT_0117 a skos:Concept ;
     skos:definition "Rapid flooding from intense rainfall or dam break."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0017 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_126> ;
     ai:reviewStatus "validated in the effectiveness review" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=FLOOD_FLASH" , "mechanism=exposure" , "temporal_profile=acute" .
@@ -8684,7 +8652,6 @@ at:AI_RAT_0118 a skos:Concept ;
     skos:definition "Riverine flooding when channels exceed banks."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0017 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_123> ;
     ai:reviewStatus "validated in the effectiveness review" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=FLOOD_RIVER" , "mechanism=exposure" , "temporal_profile=acute/chronic" .
@@ -8697,7 +8664,6 @@ at:AI_RAT_0119 a skos:Concept ;
     skos:definition "Coastal area flooding due to surge and/or tides (event scale)."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0017 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_125> ;
     ai:reviewStatus "validated in the effectiveness review" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=FLOOD_COASTAL" , "mechanism=exposure" , "temporal_profile=acute/chronic" .
@@ -8710,7 +8676,6 @@ at:AI_RAT_0120 a skos:Concept ;
     skos:definition "Persistent encroachment of sea water onto low-lying land due to rising sea level."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0023 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_125> ;
     ai:reviewStatus "validated in the effectiveness review" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=SLR_COASTAL_INUND" , "mechanism=baseline state" , "temporal_profile=chronic" .
@@ -8723,7 +8688,6 @@ at:AI_RAT_0121 a skos:Concept ;
     skos:definition "Movement of saline water into coastal aquifers/soils from sea level rise."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0023 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_129> ;
     ai:reviewStatus "validated in the effectiveness review" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=SLR_SALT_INTRUSION" , "mechanism=exposure" , "temporal_profile=chronic" .
@@ -8772,7 +8736,6 @@ at:AI_RAT_0125 a skos:Concept ;
     skos:definition "Drought defined by precipitation deficiency relative to normal."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0016 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_103> ;
     ai:reviewStatus "validated in the effectiveness review" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=DROUGHT_MET" , "mechanism=amount" , "temporal_profile=seasonal/multi-year" .
@@ -8785,7 +8748,6 @@ at:AI_RAT_0126 a skos:Concept ;
     skos:definition "Reduced surface/groundwater availability due to sustained deficits."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0016 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_105> ;
     ai:reviewStatus "validated in the effectiveness review" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=DROUGHT_HYDRO" , "mechanism=exposure" , "temporal_profile=seasonal/multi-year" .
@@ -8798,7 +8760,6 @@ at:AI_RAT_0127 a skos:Concept ;
     skos:definition "Soil moisture insufficient for crops regardless of rainfall totals."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0016 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_104> ;
     ai:reviewStatus "validated in the effectiveness review" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=DROUGHT_AGRIC" , "mechanism=exposure" , "temporal_profile=seasonal (chronic)" .
@@ -8871,7 +8832,6 @@ at:AI_RAT_0133 a skos:Concept ;
     skos:definition "Period of abnormally high SST affecting marine systems."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0025 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_132> ;
     ai:reviewStatus "validated in the effectiveness review" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=TEMP_EXT_SST" , "mechanism=extreme" , "temporal_profile=days–months (acute)" .
@@ -8884,7 +8844,6 @@ at:AI_RAT_0134 a skos:Concept ;
     skos:definition "Temperatures above critical thresholds for hours–days."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0025 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_107> ;
     ai:reviewStatus "validated in the effectiveness review" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=TEMP_EXT_HEAT" , "mechanism=extreme" , "temporal_profile=days–weeks (acute)" .
@@ -8897,7 +8856,6 @@ at:AI_RAT_0135 a skos:Concept ;
     skos:definition "Multi-day episode of extreme heat above thresholds."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0025 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_107> ;
     ai:reviewStatus "validated in the effectiveness review" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=HEAT_WAVE" , "mechanism=extreme" , "temporal_profile=multi-day (acute)" .
@@ -8946,7 +8904,6 @@ at:AI_RAT_0139 a skos:Concept ;
     skos:definition "Unusually high or low temperatures beyond historical bounds."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0025 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_162> ;
     ai:reviewStatus "draft" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=TEMP_EXTREME" , "mechanism=extreme" , "temporal_profile=hours–days (acute)" .
@@ -9019,7 +8976,6 @@ at:AI_RAT_0145 a skos:Concept ;
     skos:definition "Storm producing damaging hailstones."@en ;
     dcterms:source "effectiveness taxonomy" ;
     skos:broader at:AI_RAT_0024 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/CRK_115> ;
     ai:reviewStatus "validated in the effectiveness review" ;
     ai:origin "effectiveness" ;
     ai:attribute "domain=climate" , "code=STORM_HAIL" , "mechanism=extreme" , "temporal_profile=acute" .
@@ -10707,7 +10663,6 @@ at:AI_RES_0105 a skos:Concept ;
     skos:prefLabel "losses and damage"@en ;
     skos:broader at:AI_RES_0067 ;
     skos:narrower at:AI_RES_0106 , at:AI_RES_0107 , at:AI_RES_0108 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OTC_118> ;
     ai:reviewStatus "draft" ;
     ai:origin "effectiveness" .
 
@@ -11058,7 +11013,6 @@ at:AI_RES_0140 a skos:Concept ;
     skos:notation "AI_RES_0140" ;
     skos:prefLabel "carbon sequestration"@en ;
     skos:broader at:AI_RES_0137 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OTC_106> ;
     ai:reviewStatus "draft" ;
     ai:origin "effectiveness" ;
     ai:attribute "indicator=ton of carbon per hectare" .
@@ -11788,7 +11742,7 @@ at:AI_RES_0213 a skos:Concept ;
     skos:broader at:AI_RES_0212 ;
     skos:narrower at:AI_RES_0214 , at:AI_RES_0215 , at:AI_RES_0216 , at:AI_RES_0217 , at:AI_RES_0218 , at:AI_RES_0219 , at:AI_RES_0220 , at:AI_RES_0221 ;
     ai:reviewStatus "draft" ;
-    ai:origin "effectiveness" , "grey-literature template" ;
+    ai:origin "effectiveness" ;
     ai:attribute "example_units=any (record as stated)" .
 
 at:AI_RES_0214 a skos:Concept ;
@@ -11796,7 +11750,6 @@ at:AI_RES_0214 a skos:Concept ;
     skos:notation "AI_RES_0214" ;
     skos:prefLabel "adaptive capacity"@en ;
     skos:broader at:AI_RES_0213 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OTC_052> ;
     ai:reviewStatus "draft" ;
     ai:origin "effectiveness" .
 
@@ -11805,7 +11758,6 @@ at:AI_RES_0215 a skos:Concept ;
     skos:notation "AI_RES_0215" ;
     skos:prefLabel "coping capacity"@en ;
     skos:broader at:AI_RES_0213 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OTC_051> ;
     ai:reviewStatus "draft" ;
     ai:origin "effectiveness" .
 
@@ -11822,7 +11774,6 @@ at:AI_RES_0217 a skos:Concept ;
     skos:notation "AI_RES_0217" ;
     skos:prefLabel "maladaptation"@en ;
     skos:broader at:AI_RES_0213 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OTC_119> ;
     ai:reviewStatus "draft" ;
     ai:origin "effectiveness" .
 
@@ -15033,7 +14984,7 @@ at:AI_OTH_0012 a skos:Concept ;
     skos:broader at:AI_OTH_0001 ;
     skos:editorialNote "To solve: definitions differ between pieces; listed in more than one place"@en ;
     ai:reviewStatus "draft" ;
-    ai:origin "effectiveness" , "grey-literature template" .
+    ai:origin "effectiveness" .
 
 at:AI_OTH_0013 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15083,7 +15034,7 @@ at:AI_ACT_0059 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_ACT_0060 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15093,7 +15044,7 @@ at:AI_ACT_0060 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_BEN_0067 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15104,7 +15055,7 @@ at:AI_BEN_0067 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0068 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15114,7 +15065,7 @@ at:AI_BEN_0068 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0069 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15125,7 +15076,7 @@ at:AI_BEN_0069 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0070 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15135,7 +15086,7 @@ at:AI_BEN_0070 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0071 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15145,7 +15096,7 @@ at:AI_BEN_0071 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_BEN_0072 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15155,7 +15106,7 @@ at:AI_BEN_0072 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_BEN_0073 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15165,7 +15116,7 @@ at:AI_BEN_0073 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_BEN_0074 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15176,7 +15127,7 @@ at:AI_BEN_0074 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_SEC_0412 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15186,7 +15137,7 @@ at:AI_SEC_0412 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_SEC_0413 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15196,7 +15147,7 @@ at:AI_SEC_0413 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_SEC_0414 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15206,7 +15157,7 @@ at:AI_SEC_0414 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_PRJ_0031 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15217,7 +15168,7 @@ at:AI_PRJ_0031 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_PRJ_0006 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_PRJ_0032 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15228,7 +15179,7 @@ at:AI_PRJ_0032 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_PRJ_0006 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_PRJ_0033 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15238,7 +15189,7 @@ at:AI_PRJ_0033 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_PRJ_0006 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_PRJ_0034 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15248,7 +15199,7 @@ at:AI_PRJ_0034 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_PRJ_0006 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_PRJ_0035 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15258,7 +15209,7 @@ at:AI_PRJ_0035 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_PRJ_0006 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_PRJ_0036 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15268,7 +15219,7 @@ at:AI_PRJ_0036 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_PRJ_0006 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_PRJ_0037 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15278,7 +15229,7 @@ at:AI_PRJ_0037 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_PRJ_0006 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_PRJ_0038 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15288,7 +15239,7 @@ at:AI_PRJ_0038 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_PRJ_0006 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_PRJ_0039 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15298,7 +15249,7 @@ at:AI_PRJ_0039 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_PRJ_0006 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0075 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15308,7 +15259,7 @@ at:AI_BEN_0075 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:narrower at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0076 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15317,7 +15268,7 @@ at:AI_BEN_0076 a skos:Concept ;
     skos:broader at:AI_BEN_0075 ;
     skos:narrower at:AI_BEN_0077 , at:AI_BEN_0078 , at:AI_BEN_0079 , at:AI_BEN_0080 , at:AI_BEN_0081 , at:AI_BEN_0082 , at:AI_BEN_0083 , at:AI_BEN_0084 , at:AI_BEN_0085 , at:AI_BEN_0086 , at:AI_BEN_0087 , at:AI_BEN_0088 , at:AI_BEN_0089 , at:AI_BEN_0090 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0077 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15327,7 +15278,7 @@ at:AI_BEN_0077 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0078 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15338,7 +15289,7 @@ at:AI_BEN_0078 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0079 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15348,7 +15299,7 @@ at:AI_BEN_0079 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0080 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15358,7 +15309,7 @@ at:AI_BEN_0080 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0081 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15368,7 +15319,7 @@ at:AI_BEN_0081 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0082 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15379,7 +15330,7 @@ at:AI_BEN_0082 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0083 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15389,7 +15340,7 @@ at:AI_BEN_0083 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0084 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15399,7 +15350,7 @@ at:AI_BEN_0084 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0085 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15409,7 +15360,7 @@ at:AI_BEN_0085 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0086 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15420,7 +15371,7 @@ at:AI_BEN_0086 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0087 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15431,7 +15382,7 @@ at:AI_BEN_0087 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0088 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15442,7 +15393,7 @@ at:AI_BEN_0088 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0089 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15452,7 +15403,7 @@ at:AI_BEN_0089 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_BEN_0090 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15462,7 +15413,7 @@ at:AI_BEN_0090 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_BEN_0076 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_EVD_0042 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15472,7 +15423,7 @@ at:AI_EVD_0042 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:narrower at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_EVD_0043 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15481,7 +15432,7 @@ at:AI_EVD_0043 a skos:Concept ;
     skos:broader at:AI_EVD_0042 ;
     skos:narrower at:AI_EVD_0044 , at:AI_EVD_0045 , at:AI_EVD_0046 , at:AI_EVD_0047 , at:AI_EVD_0048 , at:AI_EVD_0049 , at:AI_EVD_0050 , at:AI_EVD_0051 , at:AI_EVD_0052 , at:AI_EVD_0053 , at:AI_EVD_0054 , at:AI_EVD_0055 , at:AI_EVD_0056 , at:AI_EVD_0057 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_EVD_0044 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15491,7 +15442,7 @@ at:AI_EVD_0044 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_EVD_0045 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15501,7 +15452,7 @@ at:AI_EVD_0045 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_EVD_0046 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15512,7 +15463,7 @@ at:AI_EVD_0046 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_EVD_0047 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15523,7 +15474,7 @@ at:AI_EVD_0047 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_EVD_0048 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15534,7 +15485,7 @@ at:AI_EVD_0048 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_EVD_0049 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15545,7 +15496,7 @@ at:AI_EVD_0049 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_EVD_0050 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15556,7 +15507,7 @@ at:AI_EVD_0050 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_EVD_0051 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15567,7 +15518,7 @@ at:AI_EVD_0051 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_EVD_0052 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15577,7 +15528,7 @@ at:AI_EVD_0052 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_EVD_0053 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15587,7 +15538,7 @@ at:AI_EVD_0053 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_EVD_0054 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15597,7 +15548,7 @@ at:AI_EVD_0054 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_EVD_0055 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15607,7 +15558,7 @@ at:AI_EVD_0055 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_EVD_0056 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15617,7 +15568,7 @@ at:AI_EVD_0056 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_EVD_0057 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15627,7 +15578,7 @@ at:AI_EVD_0057 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_EVD_0043 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_RES_0230 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15637,7 +15588,7 @@ at:AI_RES_0230 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:narrower at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_RES_0231 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15646,7 +15597,7 @@ at:AI_RES_0231 a skos:Concept ;
     skos:broader at:AI_RES_0230 ;
     skos:narrower at:AI_RES_0232 , at:AI_RES_0233 , at:AI_RES_0234 , at:AI_RES_0235 , at:AI_RES_0236 , at:AI_RES_0237 , at:AI_RES_0238 , at:AI_RES_0239 , at:AI_RES_0240 , at:AI_RES_0241 , at:AI_RES_0242 , at:AI_RES_0243 , at:AI_RES_0244 , at:AI_RES_0245 , at:AI_RES_0246 , at:AI_RES_0247 , at:AI_RES_0248 , at:AI_RES_0249 , at:AI_RES_0250 , at:AI_RES_0251 , at:AI_RES_0252 , at:AI_RES_0253 , at:AI_RES_0254 , at:AI_RES_0255 , at:AI_RES_0256 , at:AI_RES_0257 , at:AI_RES_0258 , at:AI_RES_0259 , at:AI_RES_0260 , at:AI_RES_0261 , at:AI_RES_0262 , at:AI_RES_0263 , at:AI_RES_0264 , at:AI_RES_0265 , at:AI_RES_0266 , at:AI_RES_0267 , at:AI_RES_0268 , at:AI_RES_0269 , at:AI_RES_0270 , at:AI_RES_0271 , at:AI_RES_0272 , at:AI_RES_0273 , at:AI_RES_0274 , at:AI_RES_0275 , at:AI_RES_0276 , at:AI_RES_0277 , at:AI_RES_0278 , at:AI_RES_0279 , at:AI_RES_0280 , at:AI_RES_0281 , at:AI_RES_0282 , at:AI_RES_0283 , at:AI_RES_0284 , at:AI_RES_0285 , at:AI_RES_0286 , at:AI_RES_0287 , at:AI_RES_0288 , at:AI_RES_0289 , at:AI_RES_0290 , at:AI_RES_0291 , at:AI_RES_0292 , at:AI_RES_0293 , at:AI_RES_0294 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_RES_0232 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -15656,7 +15607,7 @@ at:AI_RES_0232 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=individuals" , "% of beneficiaries" .
 
 at:AI_RES_0233 a skos:Concept ;
@@ -15667,7 +15618,7 @@ at:AI_RES_0233 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=hectares" .
 
 at:AI_RES_0234 a skos:Concept ;
@@ -15677,9 +15628,8 @@ at:AI_RES_0234 a skos:Concept ;
     skos:definition "carbon removed from the atmosphere and stored in soil or biomass"@en ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/OTC_106> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=tCO₂e" .
 
 at:AI_RES_0235 a skos:Concept ;
@@ -15690,7 +15640,7 @@ at:AI_RES_0235 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=organizations" , "groups" .
 
 at:AI_RES_0236 a skos:Concept ;
@@ -15701,7 +15651,7 @@ at:AI_RES_0236 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=individuals" , "households" .
 
 at:AI_RES_0237 a skos:Concept ;
@@ -15713,7 +15663,7 @@ at:AI_RES_0237 a skos:Concept ;
     dcterms:source "Andreea taxonomy" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "effectiveness (as worded in the grey-literature template)" ;
     ai:attribute "example_units=kg/hectare" , "tonnes/hectare" , "% change" .
 
 at:AI_RES_0238 a skos:Concept ;
@@ -15725,7 +15675,7 @@ at:AI_RES_0238 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=individuals" , "households" .
 
 at:AI_RES_0239 a skos:Concept ;
@@ -15736,7 +15686,7 @@ at:AI_RES_0239 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=individuals" , "number of trainings" .
 
 at:AI_RES_0240 a skos:Concept ;
@@ -15747,7 +15697,7 @@ at:AI_RES_0240 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=groups" .
 
 at:AI_RES_0241 a skos:Concept ;
@@ -15758,7 +15708,7 @@ at:AI_RES_0241 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=individuals" , "households" .
 
 at:AI_RES_0242 a skos:Concept ;
@@ -15769,7 +15719,7 @@ at:AI_RES_0242 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=tCO₂e" .
 
 at:AI_RES_0243 a skos:Concept ;
@@ -15780,7 +15730,7 @@ at:AI_RES_0243 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=kg" , "tonnes" , "% change" .
 
 at:AI_RES_0244 a skos:Concept ;
@@ -15791,7 +15741,7 @@ at:AI_RES_0244 a skos:Concept ;
     dcterms:source "Andreea taxonomy" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "effectiveness (as worded in the grey-literature template)" ;
     ai:attribute "example_units=USD" , "local currency" , "% change" .
 
 at:AI_RES_0245 a skos:Concept ;
@@ -15803,7 +15753,7 @@ at:AI_RES_0245 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=number of structures built" , "km" .
 
 at:AI_RES_0246 a skos:Concept ;
@@ -15815,7 +15765,7 @@ at:AI_RES_0246 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=hectares" .
 
 at:AI_RES_0247 a skos:Concept ;
@@ -15826,7 +15776,7 @@ at:AI_RES_0247 a skos:Concept ;
     dcterms:source "Andreea taxonomy" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "effectiveness (as worded in the grey-literature template)" ;
     ai:attribute "example_units=individuals" , "days" .
 
 at:AI_RES_0248 a skos:Concept ;
@@ -15838,7 +15788,7 @@ at:AI_RES_0248 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=hectares" .
 
 at:AI_RES_0249 a skos:Concept ;
@@ -15850,7 +15800,7 @@ at:AI_RES_0249 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=hectares" , "% of beneficiaries" .
 
 at:AI_RES_0250 a skos:Concept ;
@@ -15862,7 +15812,7 @@ at:AI_RES_0250 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=heads of livestock" .
 
 at:AI_RES_0251 a skos:Concept ;
@@ -15873,7 +15823,7 @@ at:AI_RES_0251 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=individuals" , "households" .
 
 at:AI_RES_0252 a skos:Concept ;
@@ -15884,7 +15834,7 @@ at:AI_RES_0252 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=heads of livestock" .
 
 at:AI_RES_0253 a skos:Concept ;
@@ -15895,7 +15845,7 @@ at:AI_RES_0253 a skos:Concept ;
     dcterms:source "Andreea taxonomy" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "effectiveness (as worded in the grey-literature template)" ;
     ai:attribute "example_units=% change" .
 
 at:AI_RES_0254 a skos:Concept ;
@@ -15906,7 +15856,7 @@ at:AI_RES_0254 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=individuals" , "organizations" .
 
 at:AI_RES_0255 a skos:Concept ;
@@ -15917,7 +15867,7 @@ at:AI_RES_0255 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=organizations" .
 
 at:AI_RES_0256 a skos:Concept ;
@@ -15928,7 +15878,7 @@ at:AI_RES_0256 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=individuals" , "households" .
 
 at:AI_RES_0257 a skos:Concept ;
@@ -15939,7 +15889,7 @@ at:AI_RES_0257 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=% change" , "tonnes/hectare" .
 
 at:AI_RES_0258 a skos:Concept ;
@@ -15950,7 +15900,7 @@ at:AI_RES_0258 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=hectares" .
 
 at:AI_RES_0259 a skos:Concept ;
@@ -15961,7 +15911,7 @@ at:AI_RES_0259 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=individuals" , "households" .
 
 at:AI_RES_0260 a skos:Concept ;
@@ -15972,7 +15922,7 @@ at:AI_RES_0260 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=households" .
 
 at:AI_RES_0261 a skos:Concept ;
@@ -15983,7 +15933,7 @@ at:AI_RES_0261 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=litres" , "m³" .
 
 at:AI_RES_0262 a skos:Concept ;
@@ -15994,7 +15944,7 @@ at:AI_RES_0262 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=litres" , "m³" .
 
 at:AI_RES_0263 a skos:Concept ;
@@ -16005,7 +15955,7 @@ at:AI_RES_0263 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=individuals" , "organizations" .
 
 at:AI_RES_0264 a skos:Concept ;
@@ -16016,7 +15966,7 @@ at:AI_RES_0264 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=individuals" , "% of beneficiaries" .
 
 at:AI_RES_0265 a skos:Concept ;
@@ -16027,7 +15977,7 @@ at:AI_RES_0265 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey-literature template (list of the template)" ;
     ai:attribute "example_units=individuals" , "% of beneficiaries" .
 
 at:AI_RES_0266 a skos:Concept ;
@@ -16038,7 +15988,7 @@ at:AI_RES_0266 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0267 a skos:Concept ;
@@ -16049,7 +15999,7 @@ at:AI_RES_0267 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0268 a skos:Concept ;
@@ -16060,7 +16010,7 @@ at:AI_RES_0268 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0269 a skos:Concept ;
@@ -16071,7 +16021,7 @@ at:AI_RES_0269 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0270 a skos:Concept ;
@@ -16082,7 +16032,7 @@ at:AI_RES_0270 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0271 a skos:Concept ;
@@ -16093,7 +16043,7 @@ at:AI_RES_0271 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0272 a skos:Concept ;
@@ -16104,7 +16054,7 @@ at:AI_RES_0272 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0273 a skos:Concept ;
@@ -16115,7 +16065,7 @@ at:AI_RES_0273 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0274 a skos:Concept ;
@@ -16126,7 +16076,7 @@ at:AI_RES_0274 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0275 a skos:Concept ;
@@ -16137,7 +16087,7 @@ at:AI_RES_0275 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0276 a skos:Concept ;
@@ -16148,7 +16098,7 @@ at:AI_RES_0276 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0277 a skos:Concept ;
@@ -16160,7 +16110,7 @@ at:AI_RES_0277 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0278 a skos:Concept ;
@@ -16172,7 +16122,7 @@ at:AI_RES_0278 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0279 a skos:Concept ;
@@ -16184,7 +16134,7 @@ at:AI_RES_0279 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0280 a skos:Concept ;
@@ -16196,7 +16146,7 @@ at:AI_RES_0280 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0281 a skos:Concept ;
@@ -16208,7 +16158,7 @@ at:AI_RES_0281 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0282 a skos:Concept ;
@@ -16220,7 +16170,7 @@ at:AI_RES_0282 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0283 a skos:Concept ;
@@ -16232,7 +16182,7 @@ at:AI_RES_0283 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0284 a skos:Concept ;
@@ -16244,7 +16194,7 @@ at:AI_RES_0284 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0285 a skos:Concept ;
@@ -16256,7 +16206,7 @@ at:AI_RES_0285 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0286 a skos:Concept ;
@@ -16268,7 +16218,7 @@ at:AI_RES_0286 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=" .
 
 at:AI_RES_0287 a skos:Concept ;
@@ -16279,7 +16229,7 @@ at:AI_RES_0287 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=tonnes sold" , "USD" , "% increase in sales" , "farmers" .
 
 at:AI_RES_0288 a skos:Concept ;
@@ -16290,7 +16240,7 @@ at:AI_RES_0288 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=agreements" , "plans" , "ha" .
 
 at:AI_RES_0289 a skos:Concept ;
@@ -16301,7 +16251,7 @@ at:AI_RES_0289 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=ha" , "% of cropped area" .
 
 at:AI_RES_0290 a skos:Concept ;
@@ -16312,7 +16262,7 @@ at:AI_RES_0290 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=trees" , "seedlings" , "%" .
 
 at:AI_RES_0291 a skos:Concept ;
@@ -16323,7 +16273,7 @@ at:AI_RES_0291 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=USD" .
 
 at:AI_RES_0292 a skos:Concept ;
@@ -16334,7 +16284,7 @@ at:AI_RES_0292 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=pupils" , "hours of travel time" , "%" .
 
 at:AI_RES_0293 a skos:Concept ;
@@ -16345,7 +16295,7 @@ at:AI_RES_0293 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=score" .
 
 at:AI_RES_0294 a skos:Concept ;
@@ -16356,7 +16306,7 @@ at:AI_RES_0294 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_RES_0231 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" ;
+    ai:origin "grey literature (proposed from the review of the documents)" ;
     ai:attribute "example_units=workshops" , "campaigns" , "meetings" .
 
 at:AI_OTH_0017 a skos:Concept ;
@@ -16366,7 +16316,7 @@ at:AI_OTH_0017 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:narrower at:AI_OTH_0018 , at:AI_OTH_0019 , at:AI_OTH_0020 , at:AI_OTH_0021 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0018 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16376,7 +16326,7 @@ at:AI_OTH_0018 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0017 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0019 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16386,7 +16336,7 @@ at:AI_OTH_0019 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0017 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0020 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16396,7 +16346,7 @@ at:AI_OTH_0020 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0017 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0021 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16406,7 +16356,7 @@ at:AI_OTH_0021 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_OTH_0017 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0022 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16415,7 +16365,7 @@ at:AI_OTH_0022 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:narrower at:AI_OTH_0023 , at:AI_OTH_0024 , at:AI_OTH_0025 , at:AI_OTH_0026 , at:AI_OTH_0027 , at:AI_OTH_0028 , at:AI_OTH_0029 , at:AI_OTH_0030 , at:AI_OTH_0031 , at:AI_OTH_0032 , at:AI_OTH_0033 , at:AI_OTH_0034 , at:AI_OTH_0035 , at:AI_OTH_0036 , at:AI_OTH_0037 , at:AI_OTH_0038 , at:AI_OTH_0039 , at:AI_OTH_0040 , at:AI_OTH_0041 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0023 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16426,7 +16376,7 @@ at:AI_OTH_0023 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0024 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16437,7 +16387,7 @@ at:AI_OTH_0024 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0025 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16447,7 +16397,7 @@ at:AI_OTH_0025 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0026 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16457,7 +16407,7 @@ at:AI_OTH_0026 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0027 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16467,7 +16417,7 @@ at:AI_OTH_0027 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0028 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16478,7 +16428,7 @@ at:AI_OTH_0028 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0029 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16489,7 +16439,7 @@ at:AI_OTH_0029 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0030 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16499,7 +16449,7 @@ at:AI_OTH_0030 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0031 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16510,7 +16460,7 @@ at:AI_OTH_0031 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0032 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16520,7 +16470,7 @@ at:AI_OTH_0032 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0033 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16530,7 +16480,7 @@ at:AI_OTH_0033 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0034 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16540,9 +16490,8 @@ at:AI_OTH_0034 a skos:Concept ;
     skos:definition "e.g., time-saving technologies, childcare during trainings"@en ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
-    skos:closeMatch <https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/INT_265> ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0035 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16552,7 +16501,7 @@ at:AI_OTH_0035 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0036 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16562,7 +16511,7 @@ at:AI_OTH_0036 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0037 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16572,7 +16521,7 @@ at:AI_OTH_0037 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0038 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16582,7 +16531,7 @@ at:AI_OTH_0038 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0039 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16592,7 +16541,7 @@ at:AI_OTH_0039 a skos:Concept ;
     dcterms:source "proposed" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0040 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16602,7 +16551,7 @@ at:AI_OTH_0040 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_OTH_0041 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16612,7 +16561,7 @@ at:AI_OTH_0041 a skos:Concept ;
     dcterms:source "vocab review" ;
     skos:broader at:AI_OTH_0022 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey literature (proposed from the review of the documents)" .
 
 at:AI_OTH_0042 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16621,7 +16570,7 @@ at:AI_OTH_0042 a skos:Concept ;
     skos:topConceptOf <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
     skos:narrower at:AI_OTH_0043 , at:AI_OTH_0044 , at:AI_OTH_0045 , at:AI_OTH_0046 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0043 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16631,7 +16580,7 @@ at:AI_OTH_0043 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0042 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0044 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16641,7 +16590,7 @@ at:AI_OTH_0044 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0042 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0045 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16651,7 +16600,7 @@ at:AI_OTH_0045 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0042 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
 at:AI_OTH_0046 a skos:Concept ;
     skos:inScheme <https://cgiar-climate-action-program.github.io/adaptation-taxonomy/scheme> ;
@@ -16661,5 +16610,5 @@ at:AI_OTH_0046 a skos:Concept ;
     dcterms:source "Lucy template readme" ;
     skos:broader at:AI_OTH_0042 ;
     ai:reviewStatus "draft" ;
-    ai:origin "grey-literature template" .
+    ai:origin "grey-literature template (list of the template)" .
 
