@@ -261,7 +261,9 @@ forms <- tribble(~file, ~name, ~what,
   "change-term.yml",  "Change a term",   "A definition, a label or a position to correct.",
   "retire-term.yml",  "Retire a term",   "A term that should leave, or merge into another.",
   "report-error.yml", "Report an error", "A mistake in the data, a page or a download.")
-form_cards <- paste0('<a class="card" href="', REPO, "/issues/new?template=", forms$file, '"><strong>', forms$name, "</strong><span>", forms$what, "</span></a>", collapse = "")
+# the same bar as on the home page: the first part is filled, each part takes its colour when pointed at
+form_bar <- paste0('<a href="', REPO, "/issues/new?template=", forms$file, '"', if_else(seq_len(nrow(forms)) == 1, ' class="on"', ""),
+                   ' style="--c:', acts$c, ";--t:", acts$t, ";--d:", acts$d, '"><span class="t">', forms$name, '</span><span class="d">', forms$what, "</span></a>", collapse = "")
 release_rows <- glue('<section class="release"><h2>{VERSION}</h2><p class="src">Published {PUBLISHED}</p><p>First version in one table: the implementation keywords workbook, the effectiveness taxonomy and the lists of the grey-literature template, merged on the structure of the implementation workbook. {nrow(concepts)} terms, {sum(!nzchar(concepts$definition))} without a definition.</p></section>')
 
 # 5d. Write the main pages

@@ -69,6 +69,7 @@ main.wrap{padding-top:32px;padding-bottom:56px;flex:1 0 auto}
 .bigsearch button:hover{background:var(--navy)}
 .hint{font-size:14px;color:var(--ink2);margin:14px 0 0;text-align:center}
 .bar{display:grid;grid-template-columns:repeat(5,1fr);margin:60px auto 8px;background:var(--surface);border:1.5px solid var(--navy);border-radius:14px;overflow:hidden}
+main>.def+.bar{margin-top:26px}
 .bar a{padding:20px 18px 22px;text-decoration:none;text-align:center;border-left:1px solid var(--line2);transition:background .18s}
 .bar a:first-child{border-left:0}
 .bar .t{display:block;font-weight:600;font-size:17.5px;margin-bottom:6px;color:var(--deep);transition:color .18s}
