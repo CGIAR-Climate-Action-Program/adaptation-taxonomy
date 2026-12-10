@@ -36,6 +36,10 @@ children <- concepts |> filter(!is.na(parent_id)) |> summarise(kids = list(id), 
 facets   <- read_csv("source/facets.csv", show_col_types = FALSE) |>
   transmute(facet, facet_def = definition, slug = str_to_lower(facet) |> str_replace_all("[^a-z0-9]+", "-"))
 stopifnot(all(concepts$facet %in% facets$facet))
+# order of display: the pathway (why, how, who, what changes, how we know), then what describes the context and the project
+PATHWAY_FACETS <- c("Rationale", "Strategy", "Actor type", "Target beneficiary", "Results", "Evidence")
+CONTEXT_FACETS <- c("Determinants", "Sector", "Scale", "Funding mechanism", "Project information", "Other lists")
+facets <- facets[match(intersect(c(PATHWAY_FACETS, CONTEXT_FACETS, facets$facet), facets$facet), facets$facet), ]
 cat(glue("Read {nrow(concepts)} terms in {nrow(facets)} facets; {sum(!nzchar(concepts$definition))} have no definition\n"))
 
 # 2. Turtle -----------------------------------------------------------------------------------
@@ -139,7 +143,7 @@ cat("Wrote dist/adaptation-taxonomy.ttl, .jsonld and .csv\n")
 # 5. Site ---------------------------------------------------------------------------------------
 # Same functions and the same calm layout as the CGIAR Climate Taxonomy site (a band under the header, one search box,
 # few things on a page, facets closed until opened), with its own identity so that the two sites are not taken for one
-# another: a light band where the other is dark, green where the other is navy, rounded rectangles where the other has
+# another: green where the other is navy, rounded rectangles where the other has
 # circles, and a pathway of five points where the other has the warming stripes.
 # docs/style.css and docs/site.js are written by hand.
 h <- function(x) x |> str_replace_all("&", "&amp;") |> str_replace_all("<", "&lt;") |> str_replace_all(">", "&gt;")
@@ -199,7 +203,7 @@ pwalk(concepts, function(id, term, synonyms, facet, level, parent_id, definition
 })
 
 # 5c. Values the main pages show
-# the home page: the pathway of the taxonomy as five points on a line, each opening its facet, then a line of links
+# the home page: the pathway of the taxonomy as five points on a line, each opening its facet, then the destinations as filled tiles
 pathway <- tribble(~q, ~name, ~facet,
   "Why",          "Rationale", "Rationale",
   "How",          "Strategy",  "Strategy",
@@ -207,8 +211,14 @@ pathway <- tribble(~q, ~name, ~facet,
   "What changes", "Results",   "Results",
   "How we know",  "Evidence",  "Evidence")
 home_path <- paste0('<a href="browse.html#facet-', facet_slug(pathway$facet), '"><span class="q">', pathway$q, '</span><span class="node"></span><span class="pn">', pathway$name, "</span></a>", collapse = "")
-home_links <- paste0('<a href="', c("browse.html", "downloads.html", "contribute.html", "releases.html", "about.html"), '">',
-                     c(glue("All {nrow(facets)} facets"), "Download", "Propose a term", "Release notes", "About this draft"), "</a>", collapse = "")
+acts <- tribble(~href, ~title, ~text,
+  "browse.html",     "Browse",         glue("All {nrow(facets)} facets and their terms, as a tree"),
+  "downloads.html",  "Download",       "SKOS (Turtle, JSON-LD) and a spreadsheet",
+  "contribute.html", "Propose a term", "Add, change or retire a term",
+  "releases.html",   "Release notes",  "What changed in each version",
+  "about.html",      "About",          "What this draft holds and what is still to do") |>
+  mutate(c = c("#123c2f", "#184f3d", "#1f6f54", "#28805f", "#2f8566"))
+home_acts <- paste0('<a class="act" href="', acts$href, '" style="--c:', acts$c, '"><span class="t">', acts$title, '</span><span class="d">', acts$text, "</span></a>", collapse = "")
 examples <- paste0(glue('<a href="terms/{ids}.html">{h(concepts$term[match(ids, concepts$id)])}</a>',
                         ids = concepts$id[match(c("drought", "agroforestry", "early warning systems", "smallholder farmer", "food security"), str_to_lower(concepts$term))] |> discard(is.na)), collapse = " · ")
 review_defs <- paste0('<tr><td><span class="status', if_else(names(REVIEW) == names(REVIEW)[1], " ext", ""), '">', names(REVIEW), "</span></td><td>", h(REVIEW), '</td><td class="num">', map_int(names(REVIEW), \(r) sum(concepts$review == r)), "</td></tr>", collapse = "")
@@ -218,18 +228,26 @@ state <- bind_rows(state, summarise(state, facet = "All", across(c(n, wait, def,
 state_rows <- paste0("<tr><td>", h(state$facet), '</td><td class="num">', state$n, '</td><td class="num">', state$wait, '</td><td class="num">', state$def, '</td><td class="num">', state$tbf, "</td></tr>", collapse = "")
 n_linked <- sum(nzchar(concepts$cgiar_id))
 
+is_hold <- function(ids) str_starts(concepts$term[match(ids, concepts$id)], "to be placed")
+tree_order <- function(ids) ids[order(is_hold(ids), str_to_lower(concepts$term[match(ids, concepts$id)]))]
 tree <- function(ids) {
   if (!length(ids)) return("")
-  items <- map_chr(by_label(ids), function(i) {
-    kids <- children$kids[match(i, children$parent_id)][[1]]; k <- match(i, concepts$id)
-    a <- glue('<a href="terms/{i}.html" data-id="{i}">{h(concepts$term[k])}</a>{if (nzchar(concepts$definition[k])) "" else "<span class=\\"tbf-mark\\" title=\\"No definition yet\\">○</span>"}')
-    if (length(kids)) glue('<li><details><summary>{a}</summary>{tree(kids)}</details></li>') else glue("<li>{a}</li>")
+  has_kids <- ids %in% children$parent_id
+  items <- map_chr(tree_order(ids), function(i) {
+    kids <- children$kids[match(i, children$parent_id)][[1]]
+    cls <- if (is_hold(i)) ' class="hold"' else ""
+    a <- glue('<a href="terms/{i}.html" data-id="{i}"{cls}>{h(concepts$term[match(i, concepts$id)])}</a>')
+    if (length(kids)) glue('<li><details><summary>{a}<span class="n">{length(kids)}</span></summary>{tree(kids)}</details></li>') else glue("<li>{a}</li>")
   })
-  paste0("<ul>", paste(items, collapse = ""), "</ul>")
+  paste0(if (!any(has_kids) && length(ids) > 10) '<ul class="ends">' else "<ul>", paste(items, collapse = ""), "</ul>")
 }
-browse_tree <- paste(pmap_chr(list(facets$facet, facets$slug, facets$facet_def), \(f, s, d) {
-  glue('<details class="facet" id="facet-{s}"><summary><span class="fname">{h(f)}</span><span class="fdef">{h(d)}</span></summary><div class="tree">{tree(concepts$id[concepts$facet == f & is.na(concepts$parent_id)])}</div></details>')
-}), collapse = "")
+facet_card <- function(f) {
+  k <- match(f, facets$facet)
+  glue('<details class="facet" id="facet-{facets$slug[k]}"><summary><span class="fname">{h(f)}</span><span class="fdef">{h(facets$facet_def[k])}</span></summary><div class="tree">{tree(concepts$id[concepts$facet == f & is.na(concepts$parent_id)])}</div></details>')
+}
+browse_tree <- paste0(
+  '<h2 class="sec">The adaptation pathway</h2>', paste(map_chr(intersect(PATHWAY_FACETS, facets$facet), facet_card), collapse = ""),
+  '<h2 class="sec">Context and project</h2>', paste(map_chr(setdiff(facets$facet, PATHWAY_FACETS), facet_card), collapse = ""))
 
 downloads <- tribble(~file, ~format, ~what,
   "adaptation-taxonomy.ttl",    "SKOS, Turtle",  "The whole vocabulary: terms, labels, synonyms, definitions and sources, hierarchy, facets, and the link to the CGIAR Climate Taxonomy term where one was found.",
