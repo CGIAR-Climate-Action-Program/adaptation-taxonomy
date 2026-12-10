@@ -205,14 +205,7 @@ pwalk(concepts, function(id, term, synonyms, facet, level, parent_id, definition
 })
 
 # 5c. Values the main pages show
-# the home page: the pathway of the taxonomy as five points on a line, each opening its facet, then the destinations as five square buttons along the colour scale
-pathway <- tribble(~q, ~name, ~facet,
-  "Why",          "Rationale", "Rationale",
-  "How",          "Strategy",  "Strategy",
-  "Who",          "Actors",    "Actor type",
-  "What changes", "Results",   "Results",
-  "How we know",  "Evidence",  "Evidence")
-home_path <- paste0('<a href="browse.html#facet-', facet_slug(pathway$facet), '"><span class="q">', pathway$q, '</span><span class="node"></span><span class="pn">', pathway$name, "</span></a>", collapse = "")
+# the home page: the destinations as five square buttons along the colour scale (the pathway is shown on the browse page)
 acts <- tribble(~href, ~title, ~text,
   "browse.html",     "Browse",         glue("All {nrow(facets)} facets and their terms, as a tree"),
   "downloads.html",  "Download",       "SKOS (Turtle, JSON-LD) and a spreadsheet",
@@ -248,8 +241,11 @@ facet_card <- function(f) {
   k <- match(f, facets$facet)
   glue('<details class="facet" id="facet-{facets$slug[k]}"><summary><span class="fname">{h(f)}</span><span class="fdef">{h(facets$facet_def[k])}</span></summary><div class="tree">{tree(concepts$id[concepts$facet == f & is.na(concepts$parent_id)])}</div></details>')
 }
+# the facets of the pathway are shown as steps: a question, a point on a line that runs down the page, and the facet
+PATHWAY_Q <- c("Rationale" = "Why", "Strategy" = "How", "Actor type" = "Who", "Target beneficiary" = "For whom", "Results" = "What changes", "Evidence" = "How we know")
+step <- function(f) glue('<div class="step"><span class="q">{PATHWAY_Q[[f]]}</span><span class="node"></span>{facet_card(f)}</div>')
 browse_tree <- paste0(
-  '<h2 class="sec">The adaptation pathway</h2>', paste(map_chr(intersect(PATHWAY_FACETS, facets$facet), facet_card), collapse = ""),
+  '<h2 class="sec">The adaptation pathway</h2><div class="steps">', paste(map_chr(intersect(PATHWAY_FACETS, facets$facet), step), collapse = ""), "</div>",
   '<h2 class="sec">Context and project</h2>', paste(map_chr(setdiff(facets$facet, PATHWAY_FACETS), facet_card), collapse = ""))
 
 downloads <- tribble(~file, ~format, ~what,
