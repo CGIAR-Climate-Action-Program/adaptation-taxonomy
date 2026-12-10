@@ -205,16 +205,19 @@ pwalk(concepts, function(id, term, synonyms, facet, level, parent_id, definition
 })
 
 # 5c. Values the main pages show
-# the home page: the destinations as five square buttons along the colour scale (the pathway is shown on the browse page)
+# the home page: the destinations as one bar in five parts. Browse is filled; each part takes its colour of the scale
+# when pointed at, so that moving along the bar shows the scale from dark to light (the pathway is on the browse page)
 acts <- tribble(~href, ~title, ~text,
   "browse.html",     "Browse",         glue("All {nrow(facets)} facets and their terms, as a tree"),
   "downloads.html",  "Download",       "SKOS (Turtle, JSON-LD) and a spreadsheet",
   "contribute.html", "Propose a term", "Add, change or retire a term",
   "releases.html",   "Release notes",  "What changed in each version",
   "about.html",      "About",          "What this draft holds and what is still to do") |>
-  mutate(c = c("#d3f2a3", "#97e196", "#6cc08b", "#217a79", "#074050"),        # five steps of the Emrld scale, light to dark
-         t = c("#074050", "#074050", "#074050", "#ffffff", "#ffffff"))        # dark text on the light squares, white on the dark ones
-home_acts <- paste0('<a class="act" href="', acts$href, '" style="--c:', acts$c, ";--t:", acts$t, '"><span class="t">', acts$title, '</span><span class="d">', acts$text, "</span></a>", collapse = "")
+  mutate(c = c("#074050", "#105965", "#217a79", "#6cc08b", "#97e196"),        # the colour each part takes when pointed at: the Emrld scale, dark to light
+         t = c("#ffffff", "#ffffff", "#ffffff", "#074050", "#074050"),        # its title on that colour
+         d = c("#c5dee0", "#c5dee0", "#d6ebe8", "#0d3b45", "#0d3b45"))        # its description on that colour
+home_acts <- paste0('<a href="', acts$href, '"', if_else(seq_len(nrow(acts)) == 1, ' class="on"', ""), ' style="--c:', acts$c, ";--t:", acts$t, ";--d:", acts$d,
+                    '"><span class="t">', acts$title, '</span><span class="d">', acts$text, "</span></a>", collapse = "")
 examples <- paste0(glue('<a href="terms/{ids}.html">{h(concepts$term[match(ids, concepts$id)])}</a>',
                         ids = concepts$id[match(c("drought", "agroforestry", "early warning systems", "smallholder farmer", "food security"), str_to_lower(concepts$term))] |> discard(is.na)), collapse = " · ")
 review_defs <- paste0('<tr><td><span class="status', if_else(names(REVIEW) == names(REVIEW)[1], " ext", ""), '">', names(REVIEW), "</span></td><td>", h(REVIEW), '</td><td class="num">', map_int(names(REVIEW), \(r) sum(concepts$review == r)), "</td></tr>", collapse = "")
