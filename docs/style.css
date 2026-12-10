@@ -5,9 +5,11 @@
 
 :root{
   --font:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,Consolas,"SFMono-Regular",monospace;
-  --bg:#f7f9f7;--surface:#fff;--tint:#eaf3ee;--ink:#15241e;--ink2:#48584f;--ink3:#7c8a83;--line:#dee7e1;--line2:#c8d5cd;
-  --green:#1f6f54;--deep:#123c2f;--green-soft:#e3f0e9;--sun:#e8b53d;--sun-soft:#fbf1d6;--sun-ink:#6b4e05;
-  --shadow:0 1px 2px rgba(18,60,47,.06);--shadow-up:0 14px 32px rgba(18,60,47,.12)
+  /* the Emrld colour scale: e1 lightest to e7 darkest */
+  --e1:#d3f2a3;--e2:#97e196;--e3:#6cc08b;--e4:#4c9b82;--e5:#217a79;--e6:#105965;--e7:#074050;
+  --bg:#f6faf8;--surface:#fff;--tint:#e4f2ee;--ink:#0d2a33;--ink2:#43585e;--ink3:#788b90;--line:#dbe7e5;--line2:#c3d5d3;
+  --green:var(--e5);--deep:var(--e7);--green-soft:#e1f1ec;--sun-soft:#edf8d6;--sun-ink:#4a6510;
+  --shadow:0 1px 2px rgba(7,64,80,.06);--shadow-up:0 14px 32px rgba(7,64,80,.13)
 }
 *{box-sizing:border-box}html{color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
@@ -20,7 +22,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--green-soft);color:
 .small{font-size:12.5px;color:var(--ink3)}
 
 /* draft notice and header */
-.banner{background:var(--deep);color:#cfe3d9;font-size:13px;padding:7px 24px;text-align:center}
+.banner{background:var(--e6);color:#d8ece9;font-size:13px;padding:7px 24px;text-align:center}
 header.top{background:var(--surface);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:26px;min-height:72px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--deep)}
@@ -39,7 +41,7 @@ form.search input:focus{outline:2px solid var(--green);outline-offset:1px;backgr
 .sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-up);z-index:20;max-height:420px;overflow:auto;min-width:300px;text-align:left}
 .sugg a{display:block;padding:9px 14px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}.sugg a:first-child{border-top:0}
 .sugg a.sel,.sugg a:hover{background:var(--green-soft)}
-.sugg .f,.results .f{display:block;font-size:12px;color:var(--ink3)}.sugg mark,.results mark{background:var(--sun-soft);color:inherit;padding:0}
+.sugg .f,.results .f{display:block;font-size:12px;color:var(--ink3)}.sugg mark,.results mark{background:var(--e1);color:inherit;padding:0}
 .sugg .none{padding:10px 14px;color:var(--ink3);font-size:14px}
 
 /* the band under the header: dark green with light text, the same on every page; a term page adds its path above the title */
@@ -47,21 +49,21 @@ form.search input:focus{outline:2px solid var(--green);outline-offset:1px;backgr
 .band .wrap{min-height:128px;display:flex;flex-direction:column;justify-content:center;padding-top:22px;padding-bottom:24px}
 .band h1{margin:0;font-size:31px;line-height:1.15;color:#fff}
 .band h1::first-letter{text-transform:uppercase}
-.band p{margin:8px 0 0;max-width:70ch;color:#c3dbd0}
-.band .crumbs{font-size:13.5px;margin-bottom:6px;color:#a9c8ba}.band .crumbs a{color:#fff}
+.band p{margin:8px 0 0;max-width:70ch;color:#c5dee0}
+.band .crumbs{font-size:13.5px;margin-bottom:6px;color:#a8cdd0}.band .crumbs a{color:#fff}
 main.wrap{padding-top:32px;padding-bottom:56px;flex:1 0 auto}
 
 /* home: title, search, the pathway, then the destinations as filled tiles */
 .hero{text-align:center}
 .hero .wrap{padding-top:64px;padding-bottom:92px}
 .hero h1{margin:0;font-size:46px;letter-spacing:-.02em;line-height:1.1;color:#fff}
-.hero p{margin:14px auto 0;font-size:18px;max-width:56ch;color:#c3dbd0}
+.hero p{margin:14px auto 0;font-size:18px;max-width:56ch;color:#c5dee0}
 .bigsearch{max-width:680px;margin:-34px auto 0;position:relative;z-index:2}
 .bigsearch form{display:flex;gap:6px;background:var(--surface);padding:7px;border-radius:16px;border:1px solid var(--line2);box-shadow:var(--shadow-up)}
 .bigsearch form.search input{flex:1;min-width:0;font-size:17px;padding:12px 16px;border:0;background:var(--surface);border-radius:10px}
 .bigsearch input:focus{outline:none}
 .bigsearch button{font:inherit;font-size:16px;font-weight:600;border:0;background:var(--green);color:#fff;padding:0 26px;border-radius:10px;cursor:pointer}
-.bigsearch button:hover{background:var(--deep)}
+.bigsearch button:hover{background:var(--e6)}
 .hint{font-size:14px;color:var(--ink2);margin:14px 0 0;text-align:center}
 .path{display:grid;grid-template-columns:repeat(5,1fr);max-width:860px;margin:64px auto 0;position:relative}
 .path::before{content:"";position:absolute;left:10%;right:10%;top:40px;height:2px;background:var(--line2)}
@@ -71,11 +73,11 @@ main.wrap{padding-top:32px;padding-bottom:56px;flex:1 0 auto}
 .path .pn{margin-top:12px;font-size:17px;font-weight:600;color:var(--deep)}
 .path a:hover .node{background:var(--green);transform:scale(1.25)}
 .path a:hover .pn{color:var(--green)}
-.acts{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;max-width:1000px;margin:60px auto 8px}
+.acts{display:grid;grid-template-columns:repeat(5,148px);justify-content:center;gap:22px;margin:60px auto 8px}
 .act{display:flex;flex-direction:column;text-decoration:none;color:var(--ink2);text-align:center}
-.act .t{display:grid;place-items:center;min-height:68px;padding:12px 14px;border-radius:14px;background:var(--c);color:#fff;font-size:16.5px;font-weight:600;line-height:1.25;box-shadow:0 6px 16px rgba(18,60,47,.16);transition:transform .15s,box-shadow .15s}
-.act:hover .t{transform:translateY(-3px);box-shadow:0 12px 24px rgba(18,60,47,.22)}
-.act .d{font-size:13.5px;line-height:1.4;margin-top:10px}
+.act .t{display:grid;place-items:center;aspect-ratio:1/1;padding:14px;border-radius:8px;background:var(--c);color:var(--t);font-size:17px;font-weight:600;line-height:1.25;box-shadow:0 6px 16px rgba(7,64,80,.14);transition:transform .15s,box-shadow .15s}
+.act:hover .t{transform:translateY(-4px);box-shadow:0 14px 26px rgba(7,64,80,.22)}
+.act .d{font-size:13.5px;line-height:1.4;margin-top:12px}
 .act:hover{color:var(--ink)}
 
 /* buttons */
@@ -83,7 +85,7 @@ main.wrap{padding-top:32px;padding-bottom:56px;flex:1 0 auto}
 .btn{display:inline-flex;align-items:center;font:inherit;font-size:14.5px;font-weight:500;text-decoration:none;cursor:pointer;border-radius:10px;padding:8px 16px;border:1px solid var(--line2);background:var(--surface);color:var(--ink)}
 .btn:hover{background:var(--green-soft);border-color:var(--green);color:var(--ink)}
 .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
-.btn.primary:hover{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn.primary:hover{background:var(--e6);border-color:var(--e6);color:#fff}
 button.copy{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:1px 9px;margin-left:8px;cursor:pointer;color:var(--ink2)}
 
 /* term page: the definition first, then the details */
@@ -102,7 +104,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 table.meta th{width:190px;text-transform:none;letter-spacing:0;font-size:14.5px;color:var(--ink2);font-weight:500}
 table.meta td a{overflow-wrap:anywhere}
 .status{display:inline-block;font-size:12.5px;border-radius:6px;padding:1px 10px;background:var(--sun-soft);color:var(--sun-ink);white-space:nowrap}
-.status.ext{background:var(--green-soft);color:var(--green)}
+.status.ext{background:var(--green-soft);color:var(--e6)}
 
 /* browse: one list of facets; each opens to its tree; a term opens its page */
 .facets h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);font-weight:600;margin:30px 0 12px}
@@ -160,6 +162,6 @@ footer p.small{margin:0}
   .path{grid-template-columns:1fr;gap:4px;margin-top:40px;max-width:300px}
   .path::before{display:none}
   .path a{flex-direction:row;gap:12px;padding:6px 0}.path .q{width:44px;margin:0;text-align:right}.path .pn{margin:0}
-  .acts{grid-template-columns:1fr 1fr;margin-top:40px}
+  .acts{grid-template-columns:repeat(2,148px);margin-top:40px}
 }
 @media (max-width:520px){.wrap{padding:0 16px}.bigsearch button{padding:0 16px}}

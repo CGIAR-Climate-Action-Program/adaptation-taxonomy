@@ -205,7 +205,7 @@ pwalk(concepts, function(id, term, synonyms, facet, level, parent_id, definition
 })
 
 # 5c. Values the main pages show
-# the home page: the pathway of the taxonomy as five points on a line, each opening its facet, then the destinations as filled tiles
+# the home page: the pathway of the taxonomy as five points on a line, each opening its facet, then the destinations as five square buttons along the colour scale
 pathway <- tribble(~q, ~name, ~facet,
   "Why",          "Rationale", "Rationale",
   "How",          "Strategy",  "Strategy",
@@ -219,8 +219,9 @@ acts <- tribble(~href, ~title, ~text,
   "contribute.html", "Propose a term", "Add, change or retire a term",
   "releases.html",   "Release notes",  "What changed in each version",
   "about.html",      "About",          "What this draft holds and what is still to do") |>
-  mutate(c = c("#123c2f", "#184f3d", "#1f6f54", "#28805f", "#2f8566"))
-home_acts <- paste0('<a class="act" href="', acts$href, '" style="--c:', acts$c, '"><span class="t">', acts$title, '</span><span class="d">', acts$text, "</span></a>", collapse = "")
+  mutate(c = c("#d3f2a3", "#97e196", "#6cc08b", "#217a79", "#074050"),        # five steps of the Emrld scale, light to dark
+         t = c("#074050", "#074050", "#074050", "#ffffff", "#ffffff"))        # dark text on the light squares, white on the dark ones
+home_acts <- paste0('<a class="act" href="', acts$href, '" style="--c:', acts$c, ";--t:", acts$t, '"><span class="t">', acts$title, '</span><span class="d">', acts$text, "</span></a>", collapse = "")
 examples <- paste0(glue('<a href="terms/{ids}.html">{h(concepts$term[match(ids, concepts$id)])}</a>',
                         ids = concepts$id[match(c("drought", "agroforestry", "early warning systems", "smallholder farmer", "food security"), str_to_lower(concepts$term))] |> discard(is.na)), collapse = " · ")
 review_defs <- paste0('<tr><td><span class="status', if_else(names(REVIEW) == names(REVIEW)[1], " ext", ""), '">', names(REVIEW), "</span></td><td>", h(REVIEW), '</td><td class="num">', map_int(names(REVIEW), \(r) sum(concepts$review == r)), "</td></tr>", collapse = "")
