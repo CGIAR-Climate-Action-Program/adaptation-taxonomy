@@ -184,11 +184,13 @@ pwalk(concepts, function(id, term, synonyms, facet, level, parent_id, definition
   cgiar_name <- if (cgiar_published == "yes") paste0('<a href="', CGIAR_TERMS, cgiar_id, '.html">', h(cgiar_term), "</a>") else h(cgiar_term)
   cgiar_cell <- paste0(cgiar_name, " <code>", cgiar_id, '</code> <span class="src">', cgiar_match,
                        if (cgiar_published == "yes") "" else "; the term is not on the published site of that taxonomy", "</span>")
-  defcard <- if (nzchar(definition)) glue('<div class="defcard"><p class="deftext">{h(definition)}</p><p class="src">Source: {if (nzchar(source)) h(source) else "not recorded"}</p></div>') else
-    '<div class="defcard empty"><p>Definition to be filled.</p></div>'
+  # the definition is a field of the table like the others, with its source under it; addresses in the source are links
+  src_html <- str_replace_all(h(if (nzchar(source)) source else "not recorded"), "(https?://[^\\s)<;]*[^\\s)<;.,])", '<a href="\\1">\\1</a>')
+  def_cell <- if (nzchar(definition)) paste0(h(definition), '<div class="src">Source: ', src_html, "</div>") else '<span class="src">To be filled.</span>'
   rows <- c(
     mrow("ID", glue("<code>{id}</code>")),
     mrow("Address", glue('<a href="{term_iri(id)}">{term_iri(id)}</a><button class="copy" data-copy="{term_iri(id)}">Copy</button>')),
+    mrow("Definition", def_cell),
     mrow("Synonyms", if (length(synonyms)) h(paste(synonyms, collapse = ", ")) else "none"),
     mrow("Facet", glue('<a href="../browse.html#facet-{facet_slug(facet)}">{h(facet)}</a>')),
     mrow("Broader", if (is.na(parent_id)) "Top term of the facet" else link(parent_id)),
@@ -202,8 +204,7 @@ pwalk(concepts, function(id, term, synonyms, facet, level, parent_id, definition
     if (nzchar(note)) mrow("To solve", glue('<span class="status">{h(note)}</span>')),
     if (nzchar(cgiar_id)) mrow("CGIAR Climate Taxonomy", cgiar_cell)
   )
-  body <- glue('{defcard}
-<div class="actions"><a class="btn primary" href="../browse.html#{id}">Show in the tree</a><a class="btn" href="{change_url(id, term)}">Propose a change</a><a class="btn" href="../downloads.html">Download the vocabulary</a></div>
+  body <- glue('<div class="actions"><a class="btn primary" href="../browse.html#{id}">Show in the tree</a><a class="btn" href="{change_url(id, term)}">Propose a change</a><a class="btn" href="../downloads.html">Download the vocabulary</a></div>
 <table class="meta">{paste(rows, collapse = "\n")}</table>
 <script type="application/ld+json">{toJSON(list("@context" = context, "@graph" = list(concept_json(id, term, synonyms, facet, parent_id, definition, source, review, origin, attributes, note, cgiar_id, cgiar_match, cgiar_published))), auto_unbox = TRUE, null = "null")}</script>')
   write_file(page(term, body, "../", "browse", term_band(id, term, facet)), glue("docs/terms/{id}.html"))

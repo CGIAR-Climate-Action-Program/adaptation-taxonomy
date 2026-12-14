@@ -86,12 +86,8 @@ main>.def+.bar{margin-top:26px}
 .btn.primary:hover{background:var(--teal-d);border-color:var(--teal-d);color:#fff}
 button.copy{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:1px 9px;margin-left:8px;cursor:pointer;color:var(--ink2)}
 
-/* term page: the definition first, then the details */
-.defcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:0 0 18px;box-shadow:var(--shadow)}
-.defcard .deftext{margin:0;font-size:19px;line-height:1.55;max-width:70ch}
-.defcard .src{margin:10px 0 0}
-.defcard.empty{color:var(--ink3);border-style:dashed;box-shadow:none;background:transparent}
-.defcard.empty p{margin:0}
+/* term page: the definition is a field of the table; its source sits under it */
+table.meta td .src{margin-top:5px}
 
 /* tables */
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:14.5px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
