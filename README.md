@@ -24,7 +24,8 @@ Three vocabulary pieces of Adaptation Insights, put in one table:
 Rows with the same label in the same facet were merged into one term. A term of the second or
 third piece that has no place in the structure of the first sits in a group named "to be placed".
 No definition was written for this version: every definition comes from one of the three pieces,
-and a term without one is marked "To be filled". The points the merge could not settle are listed
+and a term without one is marked "To be filled". The only text added is a one-line note on each
+of the eight "to be placed" groups, which says what the group is. The points the merge could not settle are listed
 in `source/first_build/conflicts_to_solve.csv` and shown on the term pages.
 
 ## Repository layout

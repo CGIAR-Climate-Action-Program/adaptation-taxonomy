@@ -318,7 +318,7 @@ for m in merged:
     m["placed"] = "no" if top(m) in (H_EFF, H_TPL) else "yes"
     if m["label"] in (H_EFF, H_TPL):
         m["definition"] = "Holding group: terms of this piece that have no place yet in the structure of the implementation workbook."
-        m["definition_source"] = ""
+        m["definition_source"] = "note written when the table was built; not a definition from one of the three pieces"
 
 COLS = ["id", "facet", "level", "parent_id", "term", "definition", "definition_source", "synonyms", "review_status", "origin",
         "placed", "attributes", "note", "also_in_facets"]
