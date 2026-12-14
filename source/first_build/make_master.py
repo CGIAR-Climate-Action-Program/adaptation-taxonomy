@@ -477,6 +477,10 @@ with open(os.path.join(REPO, "source", "adaptation_taxonomy.csv"), "w", newline=
 with open(os.path.join(REPO, "source", "facets.csv"), "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh); w.writerow(["facet", "prefix", "implementation_sheet", "definition"])
     w.writerows([f for f in FACETS if cnt[f[0]]])
+# the links to the CGIAR Climate Taxonomy, as a file in the folder of that taxonomy: its term pages point back to the terms here
+with open(os.path.join(HERE, "cgiar-climate-taxonomy", "source", "links_adaptation_taxonomy.csv"), "w", newline="", encoding="utf-8") as fh:
+    w = csv.writer(fh); w.writerow(["cgiar_id", "adaptation_id", "adaptation_term", "match"])
+    w.writerows(sorted([m["cgiar_id"], m["id"], m["term"], m["cgiar_match"]] for m in merged if m["cgiar_id"]))
 with open(os.path.join(OUT, "conflicts_to_solve.csv"), "w", newline="", encoding="utf-8-sig") as fh:
     w = csv.DictWriter(fh, ["facet", "label", "conflict", "places", "definitions"]); w.writeheader(); w.writerows(conflicts)
 open_points = [m for m in merged if m["note"]]
