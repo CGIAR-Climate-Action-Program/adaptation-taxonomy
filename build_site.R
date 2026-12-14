@@ -9,15 +9,16 @@ library(dplyr); library(purrr); library(tidyr); library(stringr); library(readr)
 ORG        <- "CGIAR-Climate-Action-Program"                           # the GitHub organization
 BASE_IRI   <- paste0("https://", str_to_lower(ORG), ".github.io/adaptation-taxonomy/")   # provisional
 REPO       <- paste0("https://github.com/", ORG, "/adaptation-taxonomy")
-VERSION    <- "0.1.0-draft"
+CGIAR_TERMS <- "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/"   # pages of the terms the CGIAR Climate Taxonomy publishes
+VERSION    <- "0.2.0-draft"
 STATUS     <- "working draft"
 TITLE      <- "Adaptation Taxonomy"
 CUSTODIAN  <- "Adaptation Insights (Andreea Nowak, Lucy Njuguna, Lolita Muller), Alliance of Bioversity International and CIAT"
-PUBLISHED  <- "2026-12-10"
-UPDATED    <- "2026-12-10"                                             # last change to the vocabulary itself; change by hand
+PUBLISHED  <- "2026-12-14"
+UPDATED    <- "2026-12-14"                                             # last change to the vocabulary itself; change by hand
 BANNER     <- "Working draft, not final. Definitions are being completed and the terms have not been validated as a whole. Identifiers are provisional."
 REVIEW     <- c("validated in the effectiveness review" = "Marked validated in the effectiveness taxonomy (rationale terms, September 2025).",
-                "draft"                                 = "Taken from one of the three vocabulary pieces. Not validated.")
+                "draft"                                 = "Taken from one of the three vocabulary pieces, with its definition from the source named on the page. Not validated.")
 SCHEME    <- paste0(BASE_IRI, "scheme")
 term_iri  <- function(id) paste0(BASE_IRI, "terms/", id)
 
@@ -27,7 +28,7 @@ split_list <- function(x) map(str_split(x, ";\\s*"), \(v) v[nzchar(v)])
 concepts <- src |> transmute(
   id, term, synonyms = split_list(synonyms), facet, level = as.integer(level), parent_id = na_if(parent_id, ""),
   definition, source = definition_source, review = review_status, origin, placed, attributes = split_list(attributes), note,
-  also = also_in_facets)
+  also = also_in_facets, placed_by, cgiar_id, cgiar_term, cgiar_match, cgiar_published)
 stopifnot(!anyDuplicated(concepts$id), all(is.na(concepts$parent_id) | concepts$parent_id %in% concepts$id), all(concepts$review %in% names(REVIEW)))
 children <- concepts |> filter(!is.na(parent_id)) |> summarise(kids = list(id), .by = parent_id)
 facets   <- read_csv("source/facets.csv", show_col_types = FALSE) |>
@@ -62,7 +63,9 @@ scheme_ttl <- glue('
     owl:versionInfo "{VERSION}" ;
     skos:note {lit(glue("Status: {STATUS}. {BANNER}"))} .
 ')
-concept_ttl <- function(id, term, synonyms, facet, parent_id, definition, source, review, origin, attributes, note, ...) {
+# the link to the CGIAR Climate Taxonomy: its identifier always; its address only when the term is published there
+cgiar_prop <- function(match) if (match == "same concept") "skos:exactMatch" else "skos:closeMatch"
+concept_ttl <- function(id, term, synonyms, facet, parent_id, definition, source, review, origin, attributes, note, cgiar_id, cgiar_match, cgiar_published, ...) {
   kids <- children$kids[match(id, children$parent_id)][[1]]
   body <- c(
     "a skos:Concept", glue("skos:inScheme <{SCHEME}>"), glue('skos:notation "{id}"'),
@@ -75,7 +78,10 @@ concept_ttl <- function(id, term, synonyms, facet, parent_id, definition, source
     if (nzchar(note)) glue("skos:editorialNote {lit(paste('To solve:', note))}"),
     glue('ai:reviewStatus "{review}"'),
     opt("ai:origin", glue('"{esc(str_split_1(origin, "; "))}"')),
-    opt("ai:attribute", glue('"{esc(attributes)}"'))
+    opt("ai:attribute", glue('"{esc(attributes)}"')),
+    if (nzchar(cgiar_id)) glue('ai:cgiarClimateTaxonomyId "{cgiar_id}"'),
+    if (nzchar(cgiar_id)) glue('ai:cgiarClimateTaxonomyMatch "{cgiar_match}"'),
+    if (cgiar_published == "yes") glue("{cgiar_prop(cgiar_match)} <{CGIAR_TERMS}{cgiar_id}>")
   )
   paste0("at:", id, " ", paste(body, collapse = " ;\n    "), " .\n")
 }
@@ -90,7 +96,9 @@ at:facet-{slug} a skos:Collection ;
 properties_ttl <- c(
   glue('ai:reviewStatus a owl:DatatypeProperty ; rdfs:label "review status"@en ; rdfs:comment {lit(paste0(names(REVIEW), ": ", REVIEW, collapse = " "))} .'),
   glue('ai:origin a owl:DatatypeProperty ; rdfs:label "origin"@en ; rdfs:comment {lit("Where the term comes from: the implementation keywords workbook, the effectiveness taxonomy, or the grey-literature work (a list of the extraction template, or a term proposed from the review of the documents).")} .'),
-  glue('ai:attribute a owl:DatatypeProperty ; rdfs:label "attribute"@en ; rdfs:comment {lit("A detail carried over from the source sheet, written name=value (for example location=on farm).")} .'))
+  glue('ai:attribute a owl:DatatypeProperty ; rdfs:label "attribute"@en ; rdfs:comment {lit("A detail carried over from the source sheet, written name=value (for example location=on farm).")} .'),
+  glue('ai:cgiarClimateTaxonomyId a owl:DatatypeProperty ; rdfs:label "CGIAR Climate Taxonomy identifier"@en ; rdfs:comment {lit("Identifier of the same or a close concept in the CGIAR Climate Taxonomy.")} .'),
+  glue('ai:cgiarClimateTaxonomyMatch a owl:DatatypeProperty ; rdfs:label "CGIAR Climate Taxonomy match"@en ; rdfs:comment {lit("same concept, or close concept (broader, narrower, or the same thing at another place of the pathway).")} .'))
 dir.create("dist", showWarnings = FALSE)
 write_lines(c(prefixes, scheme_ttl, properties_ttl, collections_ttl, concepts_ttl), "dist/adaptation-taxonomy.ttl")
 
@@ -103,9 +111,10 @@ context <- list("@language" = "en", skos = "http://www.w3.org/2004/02/skos/core#
   prefLabel = "skos:prefLabel", altLabel = "skos:altLabel", definition = "skos:definition", editorialNote = "skos:editorialNote", note = "skos:note",
   notation = plain("skos:notation"), source = plain("dcterms:source"), inScheme = iri_prop("skos:inScheme"),
   topConceptOf = iri_prop("skos:topConceptOf"), broader = iri_prop("skos:broader"), narrower = iri_prop("skos:narrower"),
-  member = iri_prop("skos:member"),
-  reviewStatus = plain("ai:reviewStatus"), origin = plain("ai:origin"), attribute = plain("ai:attribute"))
-concept_json <- function(id, term, synonyms, facet, parent_id, definition, source, review, origin, attributes, note, ...) {
+  member = iri_prop("skos:member"), exactMatch = iri_prop("skos:exactMatch"), closeMatch = iri_prop("skos:closeMatch"),
+  reviewStatus = plain("ai:reviewStatus"), origin = plain("ai:origin"), attribute = plain("ai:attribute"),
+  cgiarClimateTaxonomyId = plain("ai:cgiarClimateTaxonomyId"), cgiarClimateTaxonomyMatch = plain("ai:cgiarClimateTaxonomyMatch"))
+concept_json <- function(id, term, synonyms, facet, parent_id, definition, source, review, origin, attributes, note, cgiar_id, cgiar_match, cgiar_published, ...) {
   kids <- children$kids[match(id, children$parent_id)][[1]]
   x <- compact(list(
     id = paste0("at:", id), type = "skos:Concept", inScheme = SCHEME, notation = id, prefLabel = term,
@@ -113,7 +122,9 @@ concept_json <- function(id, term, synonyms, facet, parent_id, definition, sourc
     topConceptOf = if (is.na(parent_id)) SCHEME, broader = if (!is.na(parent_id)) paste0("at:", parent_id),
     narrower = if (length(kids)) I(paste0("at:", kids)),
     editorialNote = if (nzchar(note)) paste("To solve:", note),
-    reviewStatus = review, origin = I(str_split_1(origin, "; ")), attribute = if (length(attributes)) I(attributes)))
+    reviewStatus = review, origin = I(str_split_1(origin, "; ")), attribute = if (length(attributes)) I(attributes),
+    cgiarClimateTaxonomyId = if (nzchar(cgiar_id)) cgiar_id, cgiarClimateTaxonomyMatch = if (nzchar(cgiar_id)) cgiar_match))
+  if (cgiar_published == "yes") x[[str_remove(cgiar_prop(cgiar_match), "skos:")]] <- paste0(CGIAR_TERMS, cgiar_id)
   x
 }
 graph <- c(
@@ -127,9 +138,9 @@ write_json(list("@context" = context, "@graph" = graph), "dist/adaptation-taxono
 # 4. Flat CSV -----------------------------------------------------------------------------------
 concepts |>
   transmute(id, iri = term_iri(id), term, synonyms = map_chr(synonyms, paste, collapse = "; "), facet, level, parent_id,
-            definition, definition_source = source, review_status = review, origin, placed,
+            definition, definition_source = source, review_status = review, origin, placed, placed_by,
             attributes = map_chr(attributes, paste, collapse = "; "), to_solve = note, also_in_facets = also,
-            version = VERSION) |>
+            cgiar_id, cgiar_term, cgiar_match, cgiar_published, version = VERSION) |>
   write_csv("dist/adaptation-taxonomy.csv", na = "")
 cat("Wrote dist/adaptation-taxonomy.ttl, .jsonld and .csv\n")
 
@@ -168,8 +179,11 @@ term_band <- function(id, title, facet) {
   band_html(h(title), crumbs = glue('<div class="crumbs">{crumbs}</div>'))
 }
 unlink("docs/terms", recursive = TRUE); dir.create("docs/terms", showWarnings = FALSE, recursive = TRUE)
-pwalk(concepts, function(id, term, synonyms, facet, level, parent_id, definition, source, review, origin, placed, attributes, note, also) {
+pwalk(concepts, function(id, term, synonyms, facet, level, parent_id, definition, source, review, origin, placed, attributes, note, also, placed_by, cgiar_id, cgiar_term, cgiar_match, cgiar_published) {
   kids <- by_label(children$kids[match(id, children$parent_id)][[1]])
+  cgiar_name <- if (cgiar_published == "yes") paste0('<a href="', CGIAR_TERMS, cgiar_id, '.html">', h(cgiar_term), "</a>") else h(cgiar_term)
+  cgiar_cell <- paste0(cgiar_name, " <code>", cgiar_id, '</code> <span class="src">', cgiar_match,
+                       if (cgiar_published == "yes") "" else "; the term is not on the published site of that taxonomy", "</span>")
   defcard <- if (nzchar(definition)) glue('<div class="defcard"><p class="deftext">{h(definition)}</p><p class="src">Source: {if (nzchar(source)) h(source) else "not recorded"}</p></div>') else
     '<div class="defcard empty"><p>Definition to be filled.</p></div>'
   rows <- c(
@@ -181,15 +195,17 @@ pwalk(concepts, function(id, term, synonyms, facet, level, parent_id, definition
     mrow("Narrower", links(kids)),
     mrow("Review status", glue('<span class="status{if (review == names(REVIEW)[1]) " ext" else ""}">{review}</span> <span class="src">{h(REVIEW[[review]])}</span>')),
     mrow("Comes from", h(str_replace_all(origin, "; ", ", "))),
-    if (placed == "no") mrow("Place", "Not placed yet in the structure of the implementation workbook."),
+    if (placed == "no") mrow("Place", "Not placed yet in the structure of the implementation workbook.")
+    else if (nzchar(placed_by)) mrow("Place", glue("Placed here in the {placed_by}, to confirm.")),
     if (length(attributes)) mrow("Details", paste(h(str_replace(attributes, "=", ": ")), collapse = "<br>")),
     if (nzchar(also)) mrow("Same label also in", h(also)),
-    if (nzchar(note)) mrow("To solve", glue('<span class="status">{h(note)}</span>'))
+    if (nzchar(note)) mrow("To solve", glue('<span class="status">{h(note)}</span>')),
+    if (nzchar(cgiar_id)) mrow("CGIAR Climate Taxonomy", cgiar_cell)
   )
   body <- glue('{defcard}
 <div class="actions"><a class="btn primary" href="../browse.html#{id}">Show in the tree</a><a class="btn" href="{change_url(id, term)}">Propose a change</a><a class="btn" href="../downloads.html">Download the vocabulary</a></div>
 <table class="meta">{paste(rows, collapse = "\n")}</table>
-<script type="application/ld+json">{toJSON(list("@context" = context, "@graph" = list(concept_json(id, term, synonyms, facet, parent_id, definition, source, review, origin, attributes, note))), auto_unbox = TRUE, null = "null")}</script>')
+<script type="application/ld+json">{toJSON(list("@context" = context, "@graph" = list(concept_json(id, term, synonyms, facet, parent_id, definition, source, review, origin, attributes, note, cgiar_id, cgiar_match, cgiar_published))), auto_unbox = TRUE, null = "null")}</script>')
   write_file(page(term, body, "../", "browse", term_band(id, term, facet)), glue("docs/terms/{id}.html"))
 })
 
@@ -251,8 +267,12 @@ csv_cols <- tribble(~col, ~meaning,
   "parent_id", "Broader term.", "definition", "Definition. Empty when it is still to be filled.", "definition_source", "Where the definition comes from.",
   "review_status", "See the About page.", "origin", "The vocabulary piece or pieces the term comes from.",
   "placed", "no when the term has no place yet in the structure of the implementation workbook.",
-  "attributes", "Details carried over from the source sheet, written name=value.", "to_solve", "A point the merge could not settle (definitions that differ, a term listed in more than one place).",
-  "also_in_facets", "Other facets where the same label is used.", "version", "Version of the vocabulary.")
+  "placed_by", "Filled when the term was placed in the check of December 2026 and not by the implementation workbook itself.",
+  "attributes", "Details carried over from the source sheet, written name=value.", "to_solve", "A point left for a person to decide.",
+  "also_in_facets", "Other facets where the same label is used.",
+  "cgiar_id", "Identifier of the same or a close concept in the CGIAR Climate Taxonomy, when there is one.", "cgiar_term", "Its label there.",
+  "cgiar_match", "same concept or close concept.", "cgiar_published", "yes when that term is on the published site of the CGIAR Climate Taxonomy.",
+  "version", "Version of the vocabulary.")
 csv_rows <- paste0("<tr><td><code>", csv_cols$col, "</code></td><td>", h(csv_cols$meaning), "</td></tr>", collapse = "")
 
 forms <- tribble(~file, ~name, ~what,
@@ -264,7 +284,9 @@ forms <- tribble(~file, ~name, ~what,
 # the same bar as on the home page: the first part is filled, each part takes its colour when pointed at
 form_bar <- paste0('<a href="', REPO, "/issues/new?template=", forms$file, '"', if_else(seq_len(nrow(forms)) == 1, ' class="on"', ""),
                    ' style="--c:', acts$c, ";--t:", acts$t, ";--d:", acts$d, '"><span class="t">', forms$name, '</span><span class="d">', forms$what, "</span></a>", collapse = "")
-release_rows <- glue('<section class="release"><h2>{VERSION}</h2><p class="src">Published {PUBLISHED}</p><p>First version in one table: the implementation keywords workbook, the effectiveness taxonomy and the lists of the grey-literature template, merged on the structure of the implementation workbook. {nrow(concepts)} terms, {sum(!nzchar(concepts$definition))} without a definition.</p></section>')
+n_drafted <- sum(str_starts(concepts$source, "Drafted")); n_thes <- sum(str_detect(concepts$source, "^AGROVOC|^NAL Thesaurus"))
+release_rows <- glue('<section class="release"><h2>{VERSION}</h2><p class="src">Published {PUBLISHED}</p><p>The merge was checked. Terms of the effectiveness taxonomy and of the template lists were placed in the structure of the implementation workbook ({sum(nzchar(concepts$placed_by))} terms carry the mark of this check; {sum(concepts$placed == "no")} still wait for a place). Keywords that are the same term became synonyms, and entries that are not terms were taken out. Definitions were added to terms that had none: {n_thes} taken from AGROVOC (FAO) or the NAL Thesaurus (USDA), {n_drafted} drafted and marked as drafts. {sum(nzchar(concepts$cgiar_id))} terms carry the identifier of the same or a close concept in the CGIAR Climate Taxonomy. Identifiers were renumbered. {nrow(concepts)} terms, {sum(!nzchar(concepts$definition))} without a definition.</p></section>
+<section class="release"><h2>0.1.0-draft</h2><p class="src">Published 2026-12-10</p><p>First version in one table: the implementation keywords workbook, the effectiveness taxonomy and the lists of the grey-literature template, merged on the structure of the implementation workbook. 1,698 terms, 864 without a definition.</p></section>')
 
 # 5d. Write the main pages
 hero <- glue('<section class="hero"><div class="wrap"><h1>{h(TITLE)}</h1><p>A controlled vocabulary for describing adaptation in agriculture, from the rationale through the strategy to the results.</p></div></section>')

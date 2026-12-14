@@ -4,7 +4,7 @@ A controlled vocabulary for describing adaptation in agriculture, from the ratio
 strategy to the results, with the actors, sectors, evidence and barriers. It is developed by
 Adaptation Insights, at the Alliance of Bioversity International and CIAT.
 
-**Version 0.1.0-draft. This is a working draft.** Definitions are being completed, the terms have
+**Version 0.2.0-draft. This is a working draft.** Definitions are being completed, the terms have
 not been validated as a whole, and the identifiers are provisional.
 
 ## Browse and search
@@ -21,12 +21,18 @@ Three vocabulary pieces of Adaptation Insights, put in one table:
 | Effectiveness taxonomy (September 2025) | Rationale terms with definitions, actors, outcomes, action groups, the list of crops and animals taken from ERA |
 | Lists of the grey-literature extraction template (November 2026) | The lists used to code project documents, with definitions and synonyms |
 
-Rows with the same label in the same facet were merged into one term. A term of the second or
-third piece that has no place in the structure of the first sits in a group named "to be placed".
-No definition was written for this version: every definition comes from one of the three pieces,
-and a term without one is marked "To be filled". The only text added is a one-line note on each
-of the eight "to be placed" groups, which says what the group is. The points the merge could not settle are listed
-in `source/first_build/conflicts_to_solve.csv` and shown on the term pages.
+Rows with the same label in the same facet are one term. In December 2026 the merge was checked:
+terms of the second and third piece were placed in the structure of the first, keywords that are
+the same term became synonyms, and entries that are not terms were taken out. A few terms still
+sit in a group named "to be placed".
+
+The definitions of the three pieces are kept. A term that had none received the definition of
+AGROVOC (FAO) or of the NAL Thesaurus (USDA) when one of them defines it, and otherwise a draft
+written for this taxonomy and marked as a draft. The names of crops and animals have no
+definition. Where a term is the same concept as a term of the CGIAR Climate Taxonomy, or a close
+one, the table gives that identifier.
+
+Every decision of the check is one line of `source/first_build/decisions.csv`.
 
 ## Repository layout
 
@@ -34,7 +40,7 @@ in `source/first_build/conflicts_to_solve.csv` and shown on the term pages.
 | --- | --- |
 | `source/adaptation_taxonomy.csv` | The master table: one row per term. This is the file to edit |
 | `source/facets.csv` | The facets, their order and their definitions |
-| `source/first_build/` | The script that built the first master table from the three workbooks, and the list of points to solve. Kept as a record: once the master table is edited by hand, it is not run again |
+| `source/first_build/` | `make_master.py` builds the master table from the three workbooks and then applies `decisions.csv`, the decisions of the check (placements, same-term merges, definitions added with their source, links). Once the master table is edited by hand, the script is not run again |
 | `build_site.R` | The one script that builds the vocabulary files and the web site from the master table |
 | `templates/` | Page templates used by the build |
 | `dist/` | The vocabulary files (SKOS in Turtle and JSON-LD, and a CSV) |

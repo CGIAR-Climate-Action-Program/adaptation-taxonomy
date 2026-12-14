@@ -4,6 +4,7 @@
 #   effectiveness   Effectiveness/Taxonomy/AdaptationTaxonomy.xlsx
 #   template        Grey Literature/01_Protocol/grey_lit_control_vocab.xlsx
 # Reads the sheet dumps in dump/. Nothing is taken from another taxonomy.
+# Then applies the decisions of the check (adaptation-taxonomy/source/first_build/decisions.csv).
 # Writes adaptation-taxonomy/source/adaptation_taxonomy.csv and facets.csv, and draft/ (long table, conflicts, summary).
 # Usage: python make_master.py
 import csv, os, re, sys, collections
@@ -27,7 +28,14 @@ def g(row, i):
 
 ALIAS = {"ecological restauration": "ecological restoration", "behavioral": "behavioural",
          "ecosystem based": "ecosystem-based", "garantees": "guarantees",
-         "governemental instruments": "governmental instruments", "aforestation": "afforestation"}
+         "governemental instruments": "governmental instruments", "aforestation": "afforestation",
+         # spelling of the source sheets corrected
+         "feed subsitution": "feed substitution", "beekeping": "beekeeping", "crop productvity": "crop productivity",
+         "crop susceptbility": "crop susceptibility", "water for agiculture": "water for agriculture",
+         "awarness raising": "awareness raising", "agroforesty pruning": "agroforestry pruning",
+         "precison agriculture": "precision agriculture", "finitech": "fintech", "improved dranaige": "improved drainage",
+         "community (unespecific)": "community (unspecific)", "cephalapod": "cephalopod",
+         "drought forescasting system": "drought forecasting system", "articifical cooling systems": "artificial cooling systems"}
 
 
 def clean(label):
@@ -94,11 +102,33 @@ for r in rd("kw__sector.csv")[1:]:
     add(F_SEC, [g(r, 3), g(r, 4)], "", "", IMP, "sector", "", f"keyword_type={g(r,2)}")
 for r in rd("kw__rationale_why.csv")[1:]:                             # group > generic or specific, or the subtype > keyword
     mid = g(r, 2) if g(r, 3) in ("generic", "specific") else g(r, 3)
+    if g(r, 1) == "rationale-non-climate" and mid == "generic":       # its one generic keyword sits directly under the group
+        mid = ""
     add(F_RAT, [g(r, 1), mid, g(r, 4)], "", "", IMP, "rationale_why")
 dic = {norm(r[0]): r for r in rd("kw__dictionary.csv")[1:]}
 seen_nodes = set()
+# The strategy sheet uses some words twice for two different things: once under the breeding of animals and once under
+# the genetic improvement of crops, and "vaccination programs" for people and for livestock. Each keeps its own term.
+TWICE = {"conventional breeding": ("conventional breeding (livestock)", "conventional breeding (crops)"),
+         "genome sequencing": ("genome sequencing (livestock)", "genome sequencing (crops)"),
+         "phenotyping": ("phenotyping (livestock)", "phenotyping (crops)"),
+         "disease resistant": ("disease resistant breeds", "disease resistant varieties"),
+         "drought resistant": ("drought resistant breeds", "drought resistant varieties"),
+         "heat resistant": ("heat resistant breeds", "heat resistant varieties")}
+
+
+def apart(path):
+    low = [x.lower() for x in path]
+    out = list(path)
+    if out[-1].lower() in TWICE and any(a in low for a in ("breeding/ genetic improvement", "genetic improvement")):
+        out[-1] = TWICE[out[-1].lower()][0 if "breeding/ genetic improvement" in low else 1]
+    if out[-1].lower() == "vaccination programs":
+        out[-1] = "vaccination programs (livestock)" if "animals" in low else "vaccination programs (people)"
+    return out
+
+
 for r in rd("kw__strategy_how.csv")[1:]:                              # intervention > type > action > subaction > sub subaction
-    path = [clean(x) for x in (g(r, 2), g(r, 3), g(r, 4), g(r, 5), g(r, 6)) if x]
+    path = apart([clean(x) for x in (g(r, 2), g(r, 3), g(r, 4), g(r, 5), g(r, 6)) if x])
     for i in range(1, len(path) + 1):
         key = tuple(norm(p) for p in path[:i])
         leaf = (i == len(path))
@@ -120,8 +150,9 @@ for r in rd("kw__actor_type.csv")[1:]:
     add(F_ACT, [g(r, 4)], g(r, 5), "", IMP, "actor_type")
 for r in rd("kw__target_beneficiary.csv")[1:]:
     add(F_BEN, [g(r, 4)], g(r, 5), "", IMP, "target_beneficiary")
-for r in rd("kw__results.csv")[1:]:
-    add(F_RES, [g(r, 2), g(r, 3)], "", "", IMP, "results", "", f"result_level={g(r,1)}" + (f"; note={g(r,5)}" if g(r, 5) else ""))
+for r in rd("kw__results.csv")[1:]:                                   # "market access" is listed as infrastructure and as an economic result
+    label = "market access (infrastructure)" if (g(r, 2), g(r, 3)) == ("infrastructure", "market access") else g(r, 3)
+    add(F_RES, [g(r, 2), label], "", "", IMP, "results", "", f"result_level={g(r,1)}" + (f"; note={g(r,5)}" if g(r, 5) else ""))
 for r in rd("kw__evidence.csv")[1:]:
     add(F_EVD, [g(r, 2), g(r, 3), g(r, 4)], "", "", IMP, "evidence")
 cur = ""
@@ -166,8 +197,8 @@ for r in rd("eff__Sheet1.csv"):
         add(F_SEC, [H_EFF, "product", g(r, 1), g(r, 2), g(r, 3)], "", "", EFF, "Sheet1 (products, from ERA)")
     else:
         add(F_SEC, [H_EFF] + [x for x in (g(r, 1), g(r, 2), g(r, 3)) if x], "", "", EFF, "Sheet1 (systems)")
-for r in rd("eff__Mechanisms.csv")[1:]:
-    add(F_OTH, ["rationale mechanism", r[0]], r[1], "", EFF, "Mechanisms")
+for r in rd("eff__Mechanisms.csv")[1:]:                               # "process" is also a result level
+    add(F_OTH, ["rationale mechanism", "process (rationale mechanism)" if r[0] == "process" else r[0]], r[1], "", EFF, "Mechanisms")
 
 # =============== 3. the lists of the grey-literature template ===============
 def tpl_add(facet, sheet, prefix):
@@ -281,10 +312,128 @@ for m in merged:
         seen.add(id(p)); p = p["parent_ref"]
 
 
+# =============== 6. the decisions of the check ===============
+# source/first_build/decisions.csv holds one line per decision taken when the merge was checked: where a term goes, which
+# words are the same term, which entries are not terms, the definitions added with their source, and the links to the CGIAR
+# Climate Taxonomy. Columns: action, facet, term, target, text, source, note. A target written Facet::label is in another facet.
+DEC = os.path.join(REPO, "source", "first_build", "decisions.csv")
+CGIAR_JSON = os.path.join(HERE, "cgiar-climate-taxonomy", "source", "taxonomy_v6.json")
+done = collections.Counter()
+for m in merged:
+    m.update(placed_by="", cgiar_id="", cgiar_term="", cgiar_match="", cgiar_published="")
+
+
+def find(facet, label):
+    if "::" in label:
+        facet, label = label.split("::", 1)
+    m = index.get((facet, norm(label)))
+    if m is None:
+        raise SystemExit(f"decisions.csv: no term '{label}' in facet '{facet}'")
+    return m
+
+
+def subtree(m):
+    out, todo = [m], [m]
+    while todo:
+        x = todo.pop()
+        for c in merged:
+            if c["parent_ref"] is x:
+                out.append(c); todo.append(c)
+    return out
+
+
+def base(o):
+    return o.split(" (")[0]
+
+
+if os.path.exists(DEC):
+    import json
+    cg = {}
+    if os.path.exists(CGIAR_JSON):
+        cg = {c["id"]: c for c in json.load(open(CGIAR_JSON, encoding="utf-8"))["concepts"]}
+    with open(DEC, encoding="utf-8") as fh:
+        decisions = [d for d in csv.DictReader(fh) if d["action"] and not d["action"].startswith("#")]
+    for d in decisions:
+        a, f, t = d["action"], d["facet"], d["term"]
+        done[a] += 1
+        if a == "resolve":                                           # a point of the first merge that is settled
+            for m in merged:
+                if m["facet"] == f and (t == "*" or norm(m["label"]) == norm(t)):
+                    m["conflict"] = ""
+            continue
+        m = find(f, t)
+        if a == "move":                                              # the term, with all under it, goes under the target
+            tf, tl = d["target"].split("::", 1) if "::" in d["target"] else (m["facet"], d["target"])
+            tgt = find(tf, tl) if tl else None
+            assert tgt is None or tgt not in subtree(m), (t, d["target"])
+            m["parent_ref"], m["placed_by"] = tgt, "check of December 2026"
+            if tf != m["facet"]:
+                for x in subtree(m):
+                    del index[(x["facet"], norm(x["label"]))]
+                    assert (tf, norm(x["label"])) not in index, ("already in " + tf, x["label"])
+                    x["facet"] = tf
+                    index[(tf, norm(x["label"]))] = x
+        elif a == "merge":                                           # the two are one term: the label becomes a synonym of the target
+            tgt = find(f, d["target"])
+            assert tgt is not m and tgt not in subtree(m), (t, d["target"])
+            for c in merged:
+                if c["parent_ref"] is m:
+                    c["parent_ref"] = tgt
+                    c["placed_by"] = c["placed_by"] or "check of December 2026"
+            syn = collections.OrderedDict((norm(x), x) for x in tgt["synonyms"].split("; ") if x)
+            for x in [m["label"]] + [x for x in m["synonyms"].split("; ") if x]:
+                if norm(x) != norm(tgt["label"]):
+                    syn.setdefault(norm(x), x)
+            tgt["synonyms"] = "; ".join(syn.values())
+            if m["definition"] and not tgt["definition"]:
+                tgt["definition"], tgt["definition_source"] = m["definition"], m["definition_source"]
+            core = [base(o) for o in tgt["origin"].split("; ") if base(o) in (IMP, EFF)]
+            more = [base(o) for o in m["origin"].split("; ") if base(o) in (IMP, EFF) and base(o) not in core]
+            if more:                                                 # a term shared with one of the two workbooks comes from it
+                tgt["origin"] = "; ".join(sorted(core + more, key=lambda q: PIECE_ORDER[q]))
+            if m["status"] == "validated":
+                tgt["status"] = "validated"
+            tgt["attributes"] = "; ".join(collections.OrderedDict((x, 1) for x in (tgt["attributes"] + "; " + m["attributes"]).split("; ") if x))
+            merged.remove(m); del index[(m["facet"], norm(m["label"]))]
+        elif a == "drop":                                            # not a term: an option of a form, or a heading of a source sheet
+            for c in merged:
+                if c["parent_ref"] is m:
+                    c["parent_ref"] = m["parent_ref"]
+            merged.remove(m); del index[(m["facet"], norm(m["label"]))]
+        elif a == "define":
+            m["definition"], m["definition_source"] = d["text"], d["source"]
+        elif a == "flag":                                            # a point left for a person to decide
+            m["conflict"] = d["text"]
+        elif a == "link":                                            # the same concept in the CGIAR Climate Taxonomy
+            c = cg.get(d["target"])
+            assert c is not None, ("unknown CGIAR id", d["target"])
+            m.update(cgiar_id=c["id"], cgiar_term=c["term"].strip(), cgiar_match=d["text"],
+                     cgiar_published="yes" if c["tagging_role"] == "Stand-alone" else "no")
+        else:
+            raise SystemExit("decisions.csv: unknown action " + a)
+    for m in [m for m in merged if m["label"] in (H_EFF, H_TPL)]:    # a holding group with nothing left in it goes
+        if not any(c["parent_ref"] is m for c in merged):
+            merged.remove(m); del index[(m["facet"], norm(m["label"]))]
+by_label = collections.defaultdict(set)
+for m in merged:
+    by_label[norm(m["label"])].add(m["facet"])
+cross = {k: v for k, v in by_label.items() if len(v) > 1}
+for m in merged:
+    m["also_in_facets"] = "; ".join(sorted(cross.get(norm(m["label"]), set()) - {m["facet"]}))
+
+
 def top(m):
     while m["parent_ref"] is not None:
         m = m["parent_ref"]
     return m["label"]
+
+
+def placed_by(m):
+    while m is not None:
+        if m["placed_by"]:
+            return m["placed_by"]
+        m = m["parent_ref"]
+    return ""
 
 
 # =============== 7. identifiers, levels, files ===============
@@ -316,12 +465,13 @@ for m in merged:
     m["review_status"] = "validated in the effectiveness review" if m["status"] == "validated" else "draft"
     m["term"], m["note"] = m["label"], m["conflict"]
     m["placed"] = "no" if top(m) in (H_EFF, H_TPL) else "yes"
+    m["placed_by"] = placed_by(m) if m["placed"] == "yes" else ""
     if m["label"] in (H_EFF, H_TPL):
         m["definition"] = "Holding group: terms of this piece that have no place yet in the structure of the implementation workbook."
         m["definition_source"] = "note written when the table was built; not a definition from one of the three pieces"
 
 COLS = ["id", "facet", "level", "parent_id", "term", "definition", "definition_source", "synonyms", "review_status", "origin",
-        "placed", "attributes", "note", "also_in_facets"]
+        "placed", "placed_by", "attributes", "note", "also_in_facets", "cgiar_id", "cgiar_term", "cgiar_match", "cgiar_published"]
 with open(os.path.join(REPO, "source", "adaptation_taxonomy.csv"), "w", newline="", encoding="utf-8") as fh:
     w = csv.DictWriter(fh, COLS, extrasaction="ignore"); w.writeheader(); w.writerows(merged)
 with open(os.path.join(REPO, "source", "facets.csv"), "w", newline="", encoding="utf-8") as fh:
@@ -329,6 +479,7 @@ with open(os.path.join(REPO, "source", "facets.csv"), "w", newline="", encoding=
     w.writerows([f for f in FACETS if cnt[f[0]]])
 with open(os.path.join(OUT, "conflicts_to_solve.csv"), "w", newline="", encoding="utf-8-sig") as fh:
     w = csv.DictWriter(fh, ["facet", "label", "conflict", "places", "definitions"]); w.writeheader(); w.writerows(conflicts)
+open_points = [m for m in merged if m["note"]]
 
 # =============== 8. summary ===============
 L = []
@@ -352,6 +503,10 @@ nd = [m for m in merged if not m["definition"]]
 P(f"without a definition: {len(nd)}; of which ERA products (sheet of crops and animals): {sum(1 for m in nd if 'products' in m['sheet'])}")
 P(f"conflicts to solve: {len(conflicts)} ({sum(1 for x in conflicts if 'definitions differ' in x['conflict'])} with definitions that differ, "
   f"{sum(1 for x in conflicts if 'more than one place' in x['conflict'])} listed in more than one place); labels used in more than one facet: {len(cross)}")
+P("decisions applied: " + str(dict(done)))
+P(f"points still open after the decisions: {len(open_points)}: " + "; ".join(m["facet"] + " / " + m["label"] for m in open_points[:30]))
+P(f"placed in the check: {sum(1 for m in merged if m['placed_by'])}; linked to a CGIAR term: {sum(1 for m in merged if m['cgiar_id'])} "
+  f"(published there: {sum(1 for m in merged if m['cgiar_published'] == 'yes')})")
 P("review status: " + str(dict(collections.Counter(m["review_status"] for m in merged))))
 P("levels: " + str(dict(sorted(collections.Counter(m["level"] for m in merged).items()))))
 P("template lists left out as template mechanics: " + ", ".join(f"{k} ({v})" for k, v in mech_n.items()))
