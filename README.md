@@ -4,7 +4,7 @@ A controlled vocabulary for describing adaptation in agriculture, from the ratio
 strategy to the results, with the actors, sectors, evidence and barriers. It is developed by
 Adaptation Insights, at the Alliance of Bioversity International and CIAT.
 
-**Version 0.2.0-draft. This is a working draft.** Definitions are being completed, the terms have
+**Version 0.2.1-draft. This is a working draft.** Definitions are being completed, the terms have
 not been validated as a whole, and the identifiers are provisional.
 
 ## Browse and search
@@ -26,9 +26,10 @@ terms of the second and third piece were placed in the structure of the first, k
 the same term became synonyms, and entries that are not terms were taken out. A few terms still
 sit in a group named "to be placed".
 
-The definitions of the three pieces are kept. A term that had none received the definition of
-AGROVOC (FAO) or of the NAL Thesaurus (USDA) when one of them defines it, and otherwise a draft
-written for this taxonomy and marked as a draft. The names of crops and animals have no
+The definitions of the three pieces are kept. A term that had none received the definition of a
+reference source when one defines it: the glossaries of the IPCC and of the OECD, the thesauri
+AGROVOC (FAO) and NAL (USDA), then a peer-reviewed article that is highly cited. Where none
+defines the term, it has a draft written for this taxonomy and marked as a draft. The names of crops and animals have no
 definition. Where a term is the same concept as a term of the CGIAR Climate Taxonomy, or a close
 one, the table gives that identifier.
 

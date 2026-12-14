@@ -10,7 +10,7 @@ ORG        <- "CGIAR-Climate-Action-Program"                           # the Git
 BASE_IRI   <- paste0("https://", str_to_lower(ORG), ".github.io/adaptation-taxonomy/")   # provisional
 REPO       <- paste0("https://github.com/", ORG, "/adaptation-taxonomy")
 CGIAR_TERMS <- "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/"   # pages of the terms the CGIAR Climate Taxonomy publishes
-VERSION    <- "0.2.0-draft"
+VERSION    <- "0.2.1-draft"
 STATUS     <- "working draft"
 TITLE      <- "Adaptation Taxonomy"
 CUSTODIAN  <- "Adaptation Insights (Andreea Nowak, Lucy Njuguna, Lolita Muller), Alliance of Bioversity International and CIAT"
@@ -285,7 +285,9 @@ forms <- tribble(~file, ~name, ~what,
 form_bar <- paste0('<a href="', REPO, "/issues/new?template=", forms$file, '"', if_else(seq_len(nrow(forms)) == 1, ' class="on"', ""),
                    ' style="--c:', acts$c, ";--t:", acts$t, ";--d:", acts$d, '"><span class="t">', forms$name, '</span><span class="d">', forms$what, "</span></a>", collapse = "")
 n_drafted <- sum(str_starts(concepts$source, "Drafted")); n_thes <- sum(str_detect(concepts$source, "^AGROVOC|^NAL Thesaurus"))
-release_rows <- glue('<section class="release"><h2>{VERSION}</h2><p class="src">Published {PUBLISHED}</p><p>The merge was checked. Terms of the effectiveness taxonomy and of the template lists were placed in the structure of the implementation workbook ({sum(nzchar(concepts$placed_by))} terms carry the mark of this check; {sum(concepts$placed == "no")} still wait for a place). Keywords that are the same term became synonyms, and entries that are not terms were taken out. Definitions were added to terms that had none: {n_thes} taken from AGROVOC (FAO) or the NAL Thesaurus (USDA), {n_drafted} drafted and marked as drafts. {sum(nzchar(concepts$cgiar_id))} terms carry the identifier of the same or a close concept in the CGIAR Climate Taxonomy. Identifiers were renumbered. {nrow(concepts)} terms, {sum(!nzchar(concepts$definition))} without a definition.</p></section>
+n_gloss <- sum(str_detect(concepts$source, "^IPCC|^OECD")); n_paper <- sum(str_detect(concepts$source, "Peer-reviewed article"))
+release_rows <- glue('<section class="release"><h2>{VERSION}</h2><p class="src">Published {PUBLISHED}</p><p>The definitions drafted for version 0.2.0 were looked up in reference sources, and a draft was replaced each time one of them defines the term: the glossaries of the IPCC and of the OECD, the thesauri AGROVOC (FAO) and NAL (USDA), then peer-reviewed articles that are highly cited. {n_gloss} definitions now come from the IPCC or the OECD, {n_thes} from AGROVOC or the NAL Thesaurus and {n_paper} from articles; {n_drafted} remain drafts. The page of each term names the entry or the article. {nrow(concepts)} terms, {sum(!nzchar(concepts$definition))} without a definition.</p></section>
+<section class="release"><h2>0.2.0-draft</h2><p class="src">Published 2026-12-14</p><p>The merge was checked. Terms of the effectiveness taxonomy and of the template lists were placed in the structure of the implementation workbook (302 terms carry the mark of this check; 29 still wait for a place). Keywords that are the same term became synonyms, and entries that are not terms were taken out. Definitions were added to terms that had none: 243 taken from AGROVOC (FAO) or the NAL Thesaurus (USDA), 268 drafted and marked as drafts. 193 terms carry the identifier of the same or a close concept in the CGIAR Climate Taxonomy. Identifiers were renumbered. 1616 terms, 277 without a definition.</p></section>
 <section class="release"><h2>0.1.0-draft</h2><p class="src">Published 2026-12-10</p><p>First version in one table: the implementation keywords workbook, the effectiveness taxonomy and the lists of the grey-literature template, merged on the structure of the implementation workbook. 1,698 terms, 864 without a definition.</p></section>')
 
 # 5d. Write the main pages
