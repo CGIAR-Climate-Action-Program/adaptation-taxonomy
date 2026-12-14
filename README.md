@@ -4,7 +4,7 @@ A controlled vocabulary for describing adaptation in agriculture, from the ratio
 strategy to the results, with the actors, sectors, evidence and barriers. It is developed by
 Adaptation Insights, at the Alliance of Bioversity International and CIAT.
 
-**Version 0.2.1-draft. This is a working draft.** Definitions are being completed, the terms have
+**Version 0.2.2-draft. This is a working draft.** Definitions are being completed, the terms have
 not been validated as a whole, and the identifiers are provisional.
 
 ## Browse and search
@@ -41,10 +41,10 @@ Every decision of the check is one line of `source/first_build/decisions.csv`.
 | --- | --- |
 | `source/adaptation_taxonomy.csv` | The master table: one row per term. This is the file to edit |
 | `source/facets.csv` | The facets, their order and their definitions |
-| `source/first_build/` | `make_master.py` builds the master table from the three workbooks and then applies `decisions.csv`, the decisions of the check (placements, same-term merges, definitions added with their source, links). Once the master table is edited by hand, the script is not run again |
+| `source/first_build/` | `make_master.py` builds the master table from the three workbooks and then applies `decisions.csv`, the decisions of the check (placements, same-term merges, definitions added with their source, links). `verify_merge.py` checks the result against the three workbooks (nothing lost, the structure of the implementation workbook kept, the definitions of the workbooks unchanged, the published files the same as the table). Once the master table is edited by hand, the scripts are not run again |
 | `build_site.R` | The one script that builds the vocabulary files and the web site from the master table |
 | `templates/` | Page templates used by the build |
-| `dist/` | The vocabulary files (SKOS in Turtle and JSON-LD, and a CSV) |
+| `dist/` | The vocabulary files (SKOS in Turtle and JSON-LD, a CSV and an Excel file) |
 | `docs/` | The web site (`docs/style.css` and `docs/site.js` are written by hand) |
 
 To rebuild after a change to the master table: `Rscript build_site.R`.

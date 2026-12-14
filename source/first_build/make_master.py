@@ -58,6 +58,20 @@ def norm(label):
     return " ".join(words)
 
 
+def syn_cell(cell):
+    """The synonyms of a cell, separated by ; or , but not inside brackets ("organization (e.g. unions, federations)" is one).
+    A sign alone, such as the dash some sheets use for "none", is not a synonym."""
+    out, depth, cur = [], 0, ""
+    for ch in cell or "":
+        depth += (ch == "(") - (ch == ")" and depth > 0)
+        if ch in ";," and depth == 0:
+            out.append(cur); cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    return "; ".join(x.strip() for x in out if norm(x))
+
+
 IMP, EFF, TPL = "implementation", "effectiveness", "grey-literature template"
 H_EFF = "to be placed (from the effectiveness piece)"
 H_TPL = "to be placed (from the grey-literature template)"
@@ -80,7 +94,7 @@ def add(facet, path, definition="", synonyms="", piece="", sheet="", status="", 
     SEEN.add((facet, norm(path[-1])))
     rows.append(dict(facet=facet, label=path[-1], parent=" > ".join(path[:-1]),
                      definition=re.sub(r"\s+", " ", definition).strip(), definition_source=def_source,
-                     synonyms=re.sub(r"\s*[;,]\s*", "; ", synonyms).strip("; ").strip() if synonyms else "",
+                     synonyms=syn_cell(synonyms),
                      piece=piece, sheet=sheet, status=status, attributes=attrs, rank=rank, group_only=False))
 
 
@@ -414,6 +428,24 @@ if os.path.exists(DEC):
     for m in [m for m in merged if m["label"] in (H_EFF, H_TPL)]:    # a holding group with nothing left in it goes
         if not any(c["parent_ref"] is m for c in merged):
             merged.remove(m); del index[(m["facet"], norm(m["label"]))]
+# A word that is a term of a facet is not also a synonym of another term of that facet: the term stands. (In the sources this
+# happens when the implementation workbook has the word as a keyword and the effectiveness taxonomy lists it as a synonym.)
+term_keys = {(m["facet"], norm(m["label"])) for m in merged}
+syn_removed = []
+for m in merged:
+    keep = []
+    for x in [x for x in m["synonyms"].split("; ") if x]:
+        if (m["facet"], norm(x)) in term_keys and norm(x) != norm(m["label"]):
+            syn_removed.append(f'{x} (was also listed under {m["label"]})')
+        else:
+            keep.append(x)
+    m["synonyms"] = "; ".join(keep)
+# A synonym listed under two terms of a facet is kept under both, as in the sources; a person has to say which term it names.
+syn_twice = collections.defaultdict(set)
+for m in merged:
+    for x in [x for x in m["synonyms"].split("; ") if x]:
+        syn_twice[(m["facet"], norm(x))].add(m["label"])
+syn_twice = {k: v for k, v in syn_twice.items() if len(v) > 1}
 by_label = collections.defaultdict(set)
 for m in merged:
     by_label[norm(m["label"])].add(m["facet"])
@@ -509,6 +541,9 @@ P(f"conflicts to solve: {len(conflicts)} ({sum(1 for x in conflicts if 'definiti
   f"{sum(1 for x in conflicts if 'more than one place' in x['conflict'])} listed in more than one place); labels used in more than one facet: {len(cross)}")
 P("decisions applied: " + str(dict(done)))
 P(f"points still open after the decisions: {len(open_points)}: " + "; ".join(m["facet"] + " / " + m["label"] for m in open_points[:30]))
+P(f"synonyms taken out because the word is itself a term of the facet: {len(syn_removed)}: " + "; ".join(syn_removed))
+P(f"synonyms listed under two terms of a facet, kept as in the sources, for a person to decide: {len(syn_twice)}: "
+  + "; ".join(f"{k[1]} ({' / '.join(sorted(v))})" for k, v in sorted(syn_twice.items())))
 P(f"placed in the check: {sum(1 for m in merged if m['placed_by'])}; linked to a CGIAR term: {sum(1 for m in merged if m['cgiar_id'])} "
   f"(published there: {sum(1 for m in merged if m['cgiar_published'] == 'yes')})")
 P("review status: " + str(dict(collections.Counter(m["review_status"] for m in merged))))

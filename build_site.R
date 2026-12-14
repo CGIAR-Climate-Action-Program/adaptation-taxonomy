@@ -10,7 +10,7 @@ ORG        <- "CGIAR-Climate-Action-Program"                           # the Git
 BASE_IRI   <- paste0("https://", str_to_lower(ORG), ".github.io/adaptation-taxonomy/")   # provisional
 REPO       <- paste0("https://github.com/", ORG, "/adaptation-taxonomy")
 CGIAR_TERMS <- "https://cgiar-climate-action-program.github.io/cgiar-climate-taxonomy/terms/"   # pages of the terms the CGIAR Climate Taxonomy publishes
-VERSION    <- "0.2.1-draft"
+VERSION    <- "0.2.2-draft"
 STATUS     <- "working draft"
 TITLE      <- "Adaptation Taxonomy"
 CUSTODIAN  <- "Adaptation Insights (Andreea Nowak, Lucy Njuguna, Lolita Muller), Alliance of Bioversity International and CIAT"
@@ -142,7 +142,26 @@ concepts |>
             attributes = map_chr(attributes, paste, collapse = "; "), to_solve = note, also_in_facets = also,
             cgiar_id, cgiar_term, cgiar_match, cgiar_published, version = VERSION) |>
   write_csv("dist/adaptation-taxonomy.csv", na = "")
-cat("Wrote dist/adaptation-taxonomy.ttl, .jsonld and .csv\n")
+
+# 4b. The same table as an Excel file, for reading and review: readable headings, and the path of each term from the top of its facet
+path_of <- function(id) { p <- concepts$parent_id[match(id, concepts$id)]; out <- character()
+  while (!is.na(p)) { out <- c(concepts$term[match(p, concepts$id)], out); p <- concepts$parent_id[match(p, concepts$id)] }
+  paste(out, collapse = " > ") }
+xl_terms <- concepts |>
+  transmute(ID = id, Facet = facet, Level = level, `Broader terms, from the top` = map_chr(id, path_of), Term = term, Definition = definition,
+            `Definition source` = source, Synonyms = map_chr(synonyms, paste, collapse = "; "), `Review status` = review, `Comes from` = origin,
+            `Placed in the structure` = placed, `Placed by` = placed_by, Details = map_chr(attributes, paste, collapse = "; "), `To solve` = note,
+            `Same label also in` = also, `CGIAR Climate Taxonomy ID` = cgiar_id, `CGIAR Climate Taxonomy term` = cgiar_term, `CGIAR match` = cgiar_match,
+            Address = term_iri(id))
+xl_about <- tibble(Item = c("Vocabulary", "Version", "Published", "Status", "Address", "Terms", "With a definition", "Sheets", "Read first"),
+                   Value = c(TITLE, VERSION, PUBLISHED, "Working draft, not final. Definitions are being completed and the terms have not been validated as a whole. Identifiers are provisional.",
+                             BASE_IRI, as.character(nrow(concepts)), as.character(sum(nzchar(concepts$definition))),
+                             "Terms: one row per term. Facets: the twelve facets with their definition.",
+                             "This file is written by the build from source/adaptation_taxonomy.csv. Do not correct it by hand: propose the change on the Contribute page of the site, or tell the custodian."))
+xl_facets <- facets |> left_join(count(concepts, facet, name = "Terms"), by = "facet") |> transmute(Facet = facet, Terms, Definition = facet_def)
+# writexl, not openxlsx: openxlsx 4.2.8 writes a file that Excel opens and Python (pandas, openpyxl) refuses
+writexl::write_xlsx(list(Terms = xl_terms, Facets = xl_facets, About = xl_about), "dist/adaptation-taxonomy.xlsx", format_headers = TRUE)
+cat("Wrote dist/adaptation-taxonomy.ttl, .jsonld, .csv and .xlsx\n")
 
 # 5. Site ---------------------------------------------------------------------------------------
 # A calm layout (a band under the header, one search box,
@@ -259,7 +278,8 @@ browse_tree <- paste0(
 downloads <- tribble(~file, ~format, ~what,
   "adaptation-taxonomy.ttl",    "SKOS, Turtle",  "The whole vocabulary: terms, labels, synonyms, definitions and sources, hierarchy and facets.",
   "adaptation-taxonomy.jsonld", "SKOS, JSON-LD", "The same content as the Turtle file, for programs that read JSON.",
-  "adaptation-taxonomy.csv",    "CSV",           "One row per term, for spreadsheets. Columns below.")
+  "adaptation-taxonomy.csv",    "CSV",           "One row per term, for programs and spreadsheets. Columns below.",
+  "adaptation-taxonomy.xlsx",   "Excel",         "One row per term with readable headings and the path of each term from the top of its facet, for reading and review.")
 download_rows <- paste0('<tr><td><a href="dist/', downloads$file, '">', downloads$file, "</a></td><td>", downloads$format, "</td><td>", downloads$what,
                         '</td><td class="num">', round(file.size(file.path("dist", downloads$file)) / 1024), " KB</td></tr>", collapse = "")
 csv_cols <- tribble(~col, ~meaning,
@@ -287,7 +307,8 @@ form_bar <- paste0('<a href="', REPO, "/issues/new?template=", forms$file, '"', 
                    ' style="--c:', acts$c, ";--t:", acts$t, ";--d:", acts$d, '"><span class="t">', forms$name, '</span><span class="d">', forms$what, "</span></a>", collapse = "")
 n_drafted <- sum(str_starts(concepts$source, "Drafted")); n_thes <- sum(str_detect(concepts$source, "^AGROVOC|^NAL Thesaurus"))
 n_gloss <- sum(str_detect(concepts$source, "^IPCC|^OECD")); n_paper <- sum(str_detect(concepts$source, "Peer-reviewed article"))
-release_rows <- glue('<section class="release"><h2>{VERSION}</h2><p class="src">Published {PUBLISHED}</p><p>The definitions drafted for version 0.2.0 were looked up in reference sources, and a draft was replaced each time one of them defines the term: the glossaries of the IPCC and of the OECD, the thesauri AGROVOC (FAO) and NAL (USDA), then peer-reviewed articles that are highly cited. {n_gloss} definitions now come from the IPCC or the OECD, {n_thes} from AGROVOC or the NAL Thesaurus and {n_paper} from articles; {n_drafted} remain drafts. The page of each term names the entry or the article. {nrow(concepts)} terms, {sum(!nzchar(concepts$definition))} without a definition.</p></section>
+release_rows <- glue('<section class="release"><h2>{VERSION}</h2><p class="src">Published {PUBLISHED}</p><p>The merge of the three pieces was checked against the source workbooks, row by row and cell by cell: every row of the sources is a term, a synonym or left out by a written decision, and the definitions of the workbooks are unchanged. The check found faults in the synonyms of ten terms, now corrected: a word that is itself a term of the facet is no longer listed as a synonym of another term (food shortage, hunger, windstorm, non-governmental organization, bilateral development agency, think tank, equity), a dash was stored as a synonym of two terms, and synonyms with a list in brackets were cut at the commas. No term was added or removed and no identifier changed. The vocabulary can now also be downloaded as an Excel file. {nrow(concepts)} terms, {sum(!nzchar(concepts$definition))} without a definition.</p></section>
+<section class="release"><h2>0.2.1-draft</h2><p class="src">Published 2026-12-14</p><p>The definitions drafted for version 0.2.0 were looked up in reference sources, and a draft was replaced each time one of them defines the term: the glossaries of the IPCC and of the OECD, the thesauri AGROVOC (FAO) and NAL (USDA), then peer-reviewed articles that are highly cited. 29 definitions now come from the IPCC or the OECD, 264 from AGROVOC or the NAL Thesaurus and 6 from articles; 225 remain drafts. The page of each term names the entry or the article. 1616 terms, 264 without a definition.</p></section>
 <section class="release"><h2>0.2.0-draft</h2><p class="src">Published 2026-12-14</p><p>The merge was checked. Terms of the effectiveness taxonomy and of the template lists were placed in the structure of the implementation workbook (302 terms carry the mark of this check; 29 still wait for a place). Keywords that are the same term became synonyms, and entries that are not terms were taken out. Definitions were added to terms that had none: 243 taken from AGROVOC (FAO) or the NAL Thesaurus (USDA), 268 drafted and marked as drafts. 193 terms carry the identifier of the same or a close concept in the CGIAR Climate Taxonomy. Identifiers were renumbered. 1616 terms, 277 without a definition.</p></section>
 <section class="release"><h2>0.1.0-draft</h2><p class="src">Published 2026-12-10</p><p>First version in one table: the implementation keywords workbook, the effectiveness taxonomy and the lists of the grey-literature template, merged on the structure of the implementation workbook. 1,698 terms, 864 without a definition.</p></section>')
 
